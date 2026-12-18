@@ -2,7 +2,7 @@
 
 **Status** Implemented for the combined development instance.
 
-TentativeRPG owns the Everspring tree data, textures, and rendering adjustment in its existing JAR. Pufferfish's Skills and Skill Tree (RPG Series) supply the native menu, graph, and purchase engine. The existing Everspring namespace and node IDs are kept stable. The Weapon Skills category overlay adjusts the pinned upstream layout and background and keeps its node definitions and mechanics.
+Echoes of Everspring owns the Everspring tree data, textures, and rendering adjustment in its existing JAR. Pufferfish's Skills and Skill Tree (RPG Series) supply the native menu, graph, and purchase engine. The existing Everspring namespace and node IDs are kept stable. The Weapon Skills category overlay adjusts the pinned upstream layout and background and keeps its node definitions and mechanics.
 
 Pufferfish's data schema controls connection colors and graph direction. Its client renderer couples arrowheads to direction and draws the connector in two passes. The client-only mixin targets that renderer in exactly Pufferfish 0.16.8. It suppresses arrowheads and the inner pass while leaving server-side directions untouched. The dependency lock records official artifacts and their licenses and hashes. The project distributes its own code and assets through its JAR, with third-party dependencies resolved separately.
 

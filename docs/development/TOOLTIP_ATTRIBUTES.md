@@ -1,6 +1,6 @@
 # Writing tooltip attributes (Minecraft 1.21.1)
 
-TentativeRPG reads a JSON string at `minecraft:custom_data.tooltiprpg` on vanilla or modded item stacks. Install Tooltip Overhaul 2.1.0 on clients as described in the [integration guide](PROTOTYPES.md).
+Echoes of Everspring reads a JSON string at `minecraft:custom_data.tooltiprpg` on vanilla or modded item stacks. Install Tooltip Overhaul 2.1.0 on clients as described in the [integration guide](PROTOTYPES.md).
 
 ## Choose the appearance
 
@@ -59,7 +59,7 @@ The JSON string may be at most 4096 characters. Unknown keys, invalid enum spell
 
 ## Paste directly into a creative world
 
-This command requires cheats/operator permission. Run this in a TentativeRPG development instance:
+This command requires cheats/operator permission. Run this in a Echoes of Everspring development instance:
 
 ```mcfunction
 /give @s minecraft:diamond_sword[minecraft:custom_data={tooltiprpg:'{"id":"ashen_promise","name":"Ashen Promise","type":"LONGSWORD","rarity":"MYTHIC","role":"WARRIOR","element":"Fire","damage":28,"crit":20,"stamina":10,"mana":0,"armor":0,"utility":"FIRE","lore":"A promise tempered beyond the last dawn.","style":"cinder"}'}]
@@ -77,7 +77,7 @@ GearData.attach(stack, definition);         // preserves unrelated custom-data k
 Gear attached = GearData.read(stack);       // returns null if missing/invalid
 ```
 
-API classes are `dev.tentativerpg.tooltip.Gear` and `dev.tentativerpg.tooltip.GearData`. These classes are part of the TentativeRPG JAR. A server that only attaches serialized metadata does not need the Java API.
+API classes are `dev.echoesofeverspring.tooltip.Gear` and `dev.echoesofeverspring.tooltip.GearData`. These classes are part of the Echoes of Everspring JAR. A server that only attaches serialized metadata does not need the Java API.
 
 ## Display metadata versus gameplay attributes
 

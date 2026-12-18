@@ -1,6 +1,7 @@
 Everspring rose corner ornaments
 ================================
-The four rose_*.png sources are original Echoes of Everspring artwork.
+The four rose_*.png sources are original Echoes of Everspring artwork. They are kept in the
+repository under art/textures/gui/rose-corners/ and are not shipped as separate files.
 The upstream GUI-ASSET-NOTICE.txt identifies them as MIT-licensed and
 generated from hand-authored pixel masks in tools/generate-container-themes.py.
 They are scaled with nearest-neighbor interpolation in the skill atlas.

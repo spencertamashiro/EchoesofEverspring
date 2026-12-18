@@ -1,0 +1,12 @@
+{
+  "everspring_gui.title_screen.name": "THE ILLUSION OF SPRING",
+  "everspring_gui.title_screen.play": "ENTER THE MEMORY",
+  "everspring_gui.title_screen.play.hover": "> ENTER THE MEMORY <",
+  "everspring_gui.title_screen.multiplayer": "THE WAR OF GODS",
+  "everspring_gui.title_screen.multiplayer.hover": "> THE WAR OF GODS <",
+  "everspring_gui.title_screen.options": "ARCHIVES",
+  "everspring_gui.title_screen.options.hover": "> ARCHIVES <",
+  "everspring_gui.title_screen.quit": "FORSAKE",
+  "everspring_gui.title_screen.quit.hover": "> FORSAKE <",
+  "everspring_gui.title_screen.crest": "Crest of Elendor"
+}

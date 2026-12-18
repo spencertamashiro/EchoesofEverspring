@@ -8,7 +8,8 @@
 2. Check for `gradlew`, Gradle files, Java sources, exact Minecraft version, NeoForge patch, Java toolchain and mod ID. No source/build files present = planning repository, **not** a running mod.
 3. Read `UPDATES.md`, `docs/SKILL_TREES.md` (full draft), `docs/GAME_DESIGN.md`, `docs/MOD_COMPATIBILITY_RESEARCH.md` for affected work.
 4. Read the latest pertinent ADR before altering a decided behavior. Prefer direct product requirements over unverified assistant proposals; preserve unknowns as unknowns.
-5. Don't use dynamic/latest dependency versions, fabricated release IDs, guessed mod metadata or outdated Minecraft package paths. The **suggested** baseline is Minecraft **1.21.1 / NeoForge 21.1.x / Java 21**, not yet a pinned reproducible build.
+5. Don't use dynamic/latest dependency versions, fabricated release IDs, guessed mod metadata or outdated Minecraft package paths. The **suggested** baseline is Minecraft **1.21.1 / NeoForge 21.1.x / Java 21**. The build currently pins exact platform versions and every third-party mod in [`mods.lock.json`](mods.lock.json); the decision that proposes this platform ([0001](docs/decisions/0001-prototype-platform.md)) is not yet accepted.
+6. Before adding, bumping, removing or merging a mod, read [`docs/development/MOD_INTEGRATION.md`](docs/development/MOD_INTEGRATION.md) and follow its checklist.
 
 ## 1. Non-negotiable product invariants
 
@@ -35,6 +36,8 @@ No version or license claims in `docs/MOD_COMPATIBILITY_RESEARCH.md` mean that a
 - `docs/` = requirements, researched evidence, version matrix, ADRs and test procedures. Do not create hundreds of empty stubs simply to mirror the proposed tree.
 
 ## 4. Third-party mod integration rules
+
+**Procedure and enforcement:** [`mods.lock.json`](mods.lock.json) is the only place a third-party mod or a merged system is declared; no Gradle file names a mod coordinate. Follow [`docs/development/MOD_INTEGRATION.md`](docs/development/MOD_INTEGRATION.md) to add, bump or remove a mod (Procedure A) or to merge one of our sandbox mods into the JAR (Procedure B). `gradlew build` runs `verifyModLock` and `ModLockTest`, which fail when hashes, `neoforge.mods.toml`, imports, client boundaries or resource namespaces drift from the lock. Fix the drift; never loosen the check. Known deviations and open ownership questions are in [decision 0004](docs/decisions/0004-mod-integration-standard.md).
 
 **Gate A — eligibility:** Verify exact `1.21.1 + NeoForge` file, official host, project and file ID, dependency graph, environment (client/server), license including *assets*, platform-specific pack inclusion permission, and distribution method. An official public listing is **not** blanket permission to ship a mod JAR. Pin any adopted integration only after confirming selected versions. Read legal policy before adding to release manifests.
 

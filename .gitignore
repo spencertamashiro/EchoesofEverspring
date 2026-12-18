@@ -11,6 +11,8 @@
 # Gradle, Java and game run output
 .gradle/
 build/
+bin/
+.eclipse/
 out/
 run/
 runs/

@@ -1,0 +1,754 @@
+{
+  "schema": 1,
+  "about": "Single source of truth for every third-party mod this project links or runs with, and for every system merged into the Echoes of Everspring JAR. build.gradle resolves dependencies from this file, 'gradlew verifyModLock' checks the hashes, and ModLockTest fails the build when the code, neoforge.mods.toml or the resources drift from it. Procedure: docs/development/MOD_INTEGRATION.md. Decision: docs/decisions/0004-mod-integration-standard.md.",
+  "platform": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.265",
+    "java": 21
+  },
+  "groups": {
+    "npc-quests": {
+      "purpose": "NPC entities, quest book UI and team progress for the npc module.",
+      "decision": "0001"
+    },
+    "tooltips": {
+      "purpose": "Client tooltip rendering support for the tooltips module.",
+      "decision": "0001"
+    },
+    "skills": {
+      "purpose": "Skill menu, purchase engine, the stock Weapon Skills tree and the spell runtime it needs.",
+      "decision": "0002"
+    },
+    "fx": {
+      "purpose": "Particle renderer for the fx module.",
+      "decision": "0003"
+    },
+    "title-screen": {
+      "purpose": "Runs the title-screen layout kept under fancymenu/.",
+      "decision": "0003"
+    }
+  },
+  "mods": [
+    {
+      "id": "easy-npc-core",
+      "name": "Easy NPC: Core",
+      "modId": "easy_npc",
+      "version": "7.18.0",
+      "group": "npc-quests",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "easy-npc-core",
+        "projectId": "Epm6R3P2",
+        "versionId": "9TVwS7rU"
+      },
+      "file": "easy_npc-neoforge-1.21.1-7.18.0.jar",
+      "url": "https://cdn.modrinth.com/data/Epm6R3P2/versions/9TVwS7rU/easy_npc-neoforge-1.21.1-7.18.0.jar",
+      "sha512": "2bcabc384dcc5c6cb4eb28712b583df3228002f27d2c3801efff6681673c113001b10ce333fa48ee206486500d9b8a83f62bfc2208820466319dc5ce6043ec5c",
+      "license": "MIT",
+      "licenseNote": "MIT covers the code only; Easy NPC's assets have separate terms.",
+      "gradle": [
+        "implementation"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[7.18.0,8)",
+        "ordering": "AFTER",
+        "side": "BOTH"
+      },
+      "notes": "No Java imports. npc/ recognises its entities by the easy_npc registry namespace. Only the Core module is installed; AGENTS.md section 4 asks for matching Core + Config UI modules if Easy NPC is adopted for release."
+    },
+    {
+      "id": "ftb-quests",
+      "name": "FTB Quests",
+      "modId": "ftbquests",
+      "version": "2101.1.36",
+      "group": "npc-quests",
+      "side": "both",
+      "source": {
+        "type": "maven",
+        "repository": "https://maven.ftb.dev/releases",
+        "coordinate": "dev.ftb.mods:ftb-quests-neoforge:2101.1.36"
+      },
+      "file": "ftb-quests-neoforge-2101.1.36.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/2101.1.36/ftb-quests-neoforge-2101.1.36.jar",
+      "sha512": "35298874f77fc15d1b66478092ec447db73ddaf699431e1529e41a5b4c421abf9cddc0d491385e45862eec816ade0bfbb92f267a035bfe2587b2b82683b61ad1",
+      "license": "All Rights Reserved",
+      "gradle": [
+        "implementation"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[2101.1.36,2102)",
+        "ordering": "AFTER",
+        "side": "BOTH"
+      },
+      "requires": [
+        "architectury",
+        "ftblibrary",
+        "ftbteams"
+      ],
+      "javaPackages": [
+        "dev.ftb.mods.ftbquests"
+      ],
+      "allowedIn": [
+        "dev.echoesofeverspring.npc"
+      ],
+      "notes": "Presentation and team progress only (AGENTS.md section 4). Its imports live in npc/, not compat/ftbquests/: a known deviation listed in decision 0004."
+    },
+    {
+      "id": "ftb-library",
+      "name": "FTB Library",
+      "modId": "ftblibrary",
+      "version": "2101.1.36",
+      "group": "npc-quests",
+      "side": "both",
+      "source": {
+        "type": "maven",
+        "repository": "https://maven.ftb.dev/releases",
+        "coordinate": "dev.ftb.mods:ftb-library-neoforge:2101.1.36"
+      },
+      "file": "ftb-library-neoforge-2101.1.36.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.36/ftb-library-neoforge-2101.1.36.jar",
+      "sha512": "69b0644bd88714d8c4ad82dd5ac7a06ab850b211c4e8ee8dc779205ba3f214f83d7e4899d00f44af1ab66b263904cb5abb5073350e9783e7ed11faa1652a1944",
+      "license": "All Rights Reserved",
+      "gradle": [],
+      "requires": [
+        "architectury"
+      ],
+      "javaPackages": [
+        "dev.ftb.mods.ftblibrary"
+      ],
+      "allowedIn": [
+        "dev.echoesofeverspring.npc"
+      ],
+      "notes": "Resolved through FTB Quests' POM. AGENTS.md section 4: FTB XMod Compat 21.1.14 would need FTB Library 2101.1.38 or newer; XMod Compat is not installed."
+    },
+    {
+      "id": "ftb-teams",
+      "name": "FTB Teams",
+      "modId": "ftbteams",
+      "version": "2101.1.9",
+      "group": "npc-quests",
+      "side": "both",
+      "source": {
+        "type": "maven",
+        "repository": "https://maven.ftb.dev/releases",
+        "coordinate": "dev.ftb.mods:ftb-teams-neoforge:2101.1.9"
+      },
+      "file": "ftb-teams-neoforge-2101.1.9.jar",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/2101.1.9/ftb-teams-neoforge-2101.1.9.jar",
+      "sha512": "f1542136eb2c857c9f278a2fe5b605186f2e1307c1b217812ed3f677b9ef5af01d86cb8269a5ce039325312f7d3f5d2ccb94c364a5aea52c28455de86e1cff9d",
+      "license": "All Rights Reserved",
+      "gradle": [],
+      "requires": [
+        "architectury",
+        "ftblibrary"
+      ],
+      "notes": "Resolved through FTB Quests' POM."
+    },
+    {
+      "id": "architectury",
+      "name": "Architectury API",
+      "modId": "architectury",
+      "version": "13.0.8",
+      "group": "npc-quests",
+      "side": "both",
+      "source": {
+        "type": "maven",
+        "repository": "https://maven.architectury.dev",
+        "coordinate": "dev.architectury:architectury-neoforge:13.0.8"
+      },
+      "file": "architectury-neoforge-13.0.8.jar",
+      "url": "https://maven.architectury.dev/dev/architectury/architectury-neoforge/13.0.8/architectury-neoforge-13.0.8.jar",
+      "sha512": "25bd0de8219ee5cab11011262ac8e7ca276d40a72475392637c0f89c1a6af08f4d9e4cf9e5d183149af80c029476470392ad352b2685e06087f34a397bce5e6e",
+      "license": "GNU LGPLv3",
+      "gradle": [],
+      "notes": "Resolved through FTB Quests' POM."
+    },
+    {
+      "id": "tooltip-overhaul",
+      "name": "Tooltip Overhaul",
+      "modId": "tooltipoverhaul",
+      "version": "2.1.0",
+      "group": "tooltips",
+      "side": "client",
+      "source": {
+        "type": "modrinth",
+        "project": "tooltip-overhaul",
+        "projectId": "vRFcG5n6",
+        "versionId": "j00qCZqC"
+      },
+      "file": "tooltipoverhaul-neoforge-1.21.1-2.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/vRFcG5n6/versions/j00qCZqC/tooltipoverhaul-neoforge-1.21.1-2.1.0.jar",
+      "sha512": "942b690e49ef10192ea02116a7adba96e75fc2b1a8b97023f4fb77d74a9fe22e00e232642c3c57c74c82caa18972d587c954fef6f8a930c3f81f7113f51d340c",
+      "license": "GPL-3.0-only",
+      "jarLicense": "GNU GPLv3",
+      "licenseNote": "GPL-3.0 covers the code; its assets have separate terms.",
+      "gradle": [
+        "clientMods"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[2.1.0]",
+        "ordering": "AFTER",
+        "side": "CLIENT"
+      },
+      "notes": "No Java imports. Client tooltip rendering support for the painted gear cards."
+    },
+    {
+      "id": "lodestonelib",
+      "name": "Lodestone",
+      "modId": "lodestone",
+      "version": "1.8.2",
+      "group": "fx",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "lodestonelib",
+        "projectId": "bN3xUWdo",
+        "versionId": "CohX6yP1"
+      },
+      "file": "lodestone-1.21.1-1.8.2.jar",
+      "url": "https://cdn.modrinth.com/data/bN3xUWdo/versions/CohX6yP1/lodestone-1.21.1-1.8.2.jar",
+      "sha512": "6917080339b982d96cb4a7c98205ade5d89730191bc9113f4f8cd36bb1a760a91ad2421c8869c7063f8dea22a200d7d1896e0bb5e0e64119bb7590e32a998a23",
+      "license": "LGPL-3.0-only",
+      "jarLicense": "GPLv3",
+      "licenseNote": "UNRESOLVED: Modrinth and GitHub state LGPL-3.0; the JAR's own neoforge.mods.toml says GPLv3. Settle with the authors before distributing.",
+      "gradle": [
+        "implementation"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[1.8.2,1.9)",
+        "ordering": "AFTER",
+        "side": "BOTH"
+      },
+      "javaPackages": [
+        "team.lodestar.lodestone"
+      ],
+      "allowedIn": [
+        "dev.echoesofeverspring.fx",
+        "dev.echoesofeverspring.client.fx"
+      ],
+      "notes": "Lodestone's own Maven carries only numbered CI builds, so the published release file is pinned through Modrinth."
+    },
+    {
+      "id": "fancymenu",
+      "name": "FancyMenu",
+      "modId": "fancymenu",
+      "version": "3.9.14",
+      "group": "title-screen",
+      "side": "client",
+      "source": {
+        "type": "modrinth",
+        "project": "fancymenu",
+        "projectId": "Wq5SjeWM",
+        "versionId": "P9dDosz2"
+      },
+      "file": "fancymenu_neoforge_3.9.14_MC_1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/P9dDosz2/fancymenu_neoforge_3.9.14_MC_1.21.1.jar",
+      "sha512": "57ea23ab4424217770025a9447f3990fa39befdb51ac99d7e6bcde4bf7d926b125ceed824f38e7cf504e389bc0d30edb3a7592b47d4763516c9cb0ef4ab2a9c3",
+      "license": "LicenseRef-DSMSLv3.1",
+      "jarLicense": "DSMSLv3.1 (DON'T SNATCH MA STUFF LICENSE v3.1)",
+      "licenseNote": "DSMSLv3.1: a pack may reference the mod from its official pages only. Never embed, re-upload or mirror the JAR.",
+      "gradle": [
+        "clientMods"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[3.9.14,3.10)",
+        "ordering": "NONE",
+        "side": "CLIENT"
+      },
+      "requires": [
+        "konkrete",
+        "melody"
+      ],
+      "notes": "No Java imports: the title screen is FancyMenu config under fancymenu/. Declared required because the standalone GUI project did; making it optional is possible (decision 0003)."
+    },
+    {
+      "id": "melody",
+      "name": "Melody",
+      "modId": "melody",
+      "version": "1.0.10",
+      "group": "title-screen",
+      "side": "client",
+      "source": {
+        "type": "modrinth",
+        "project": "melody",
+        "projectId": "CVT4pFB2",
+        "versionId": "efcdRVZP"
+      },
+      "file": "melody_neoforge_1.0.10_MC_1.21.jar",
+      "url": "https://cdn.modrinth.com/data/CVT4pFB2/versions/efcdRVZP/melody_neoforge_1.0.10_MC_1.21.jar",
+      "sha512": "3bd96b851a65fa95d92d051851e6a7a415927f718fcb05f0dfb5983eb3ca54edfb842ea85f1497e1b3510b5884181b8f9c6080d2b15642ceadac695011c00ec1",
+      "license": "MIT",
+      "gradle": [
+        "clientMods"
+      ]
+    },
+    {
+      "id": "konkrete",
+      "name": "Konkrete",
+      "modId": "konkrete",
+      "version": "1.9.9",
+      "group": "title-screen",
+      "side": "client",
+      "source": {
+        "type": "modrinth",
+        "project": "konkrete",
+        "projectId": "J81TRJWm",
+        "versionId": "stJDU839"
+      },
+      "file": "konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "url": "https://cdn.modrinth.com/data/J81TRJWm/versions/stJDU839/konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "sha512": "378bd12e3c32329abbae5cd514e1d1cc2a3cc3a45979fedb1d4e4c0a6732bdcf4b7d1bf7f7a112074bf288957edf86152c9c090a27d1d5de84a9a7825d3d6511",
+      "license": "Apache-2.0",
+      "gradle": [
+        "clientMods"
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Pufferfish's Skills",
+      "modId": "puffish_skills",
+      "version": "0.16.8",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "skills",
+        "projectId": "hqQqvaa4",
+        "versionId": "iHtYs3aQ"
+      },
+      "file": "puffish_skills-0.16.8-1.21-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/iHtYs3aQ/puffish_skills-0.16.8-1.21-neoforge.jar",
+      "sha512": "7c34b3e0fcd5fb7cdad4434144e627b2819bb3e401fdc6054aa6d9984517d2f761503d6e357ac98869e08840133c9c552c2b3e3d5847eca19f8e01d4627f7f67",
+      "license": "LicenseRef-Custom",
+      "jarLicense": "All Rights Reserved",
+      "licenseNote": "Custom license: https://github.com/pufmat/skillsmod/wiki/License",
+      "gradle": [
+        "skillMods",
+        "compileOnly"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[0.16.8]",
+        "ordering": "AFTER",
+        "side": "BOTH"
+      },
+      "javaPackages": [
+        "net.puffish.skillsmod"
+      ],
+      "allowedIn": [
+        "dev.echoesofeverspring.client.mixin",
+        "dev.echoesofeverspring.skills"
+      ],
+      "mixins": [
+        "dev.echoesofeverspring.client.mixin.ConnectionRendererMixin"
+      ],
+      "notes": "Owns the skill menu, point spending and unlock state. The client mixin patches its connection renderer, so the version is pinned exactly (decision 0002)."
+    },
+    {
+      "id": "skill-tree",
+      "name": "Skill Tree (RPG Series)",
+      "modId": "skill_tree_rpgs",
+      "version": "1.4.4",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "skill-tree",
+        "projectId": "PjDhruSC",
+        "versionId": "wwvXxexd"
+      },
+      "file": "skill_tree-neoforge-1.4.4+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/PjDhruSC/versions/wwvXxexd/skill_tree-neoforge-1.4.4%2B1.21.1.jar",
+      "sha512": "98edc3563344a587df949be2b473368864519a3a5dddec3fb8e444119145b6bd6e1729d9cb34171e021a685b5002b72c924c2a1635e7ebf28f30b018c963908f",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "jarLicense": "All Rights Reserved",
+      "gradle": [
+        "skillMods"
+      ],
+      "declared": {
+        "type": "required",
+        "versionRange": "[1.4.4]",
+        "ordering": "AFTER",
+        "side": "BOTH"
+      },
+      "requires": [
+        "spell_engine",
+        "spell_power",
+        "puffish_skills",
+        "ranged_weapon_api",
+        "fabric_api"
+      ],
+      "notes": "data/skill_tree_rpgs/ overlays its Weapon Skills category, so the version is pinned exactly. ranged_weapon_api and fabric_api are required on its Modrinth page, not in the JAR metadata."
+    },
+    {
+      "id": "spell-engine",
+      "name": "Spell Engine",
+      "modId": "spell_engine",
+      "version": "1.9.8",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "spell-engine",
+        "projectId": "XvoWJaA2",
+        "versionId": "rZXWJFxX"
+      },
+      "file": "spell_engine-neoforge-1.9.8+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/XvoWJaA2/versions/rZXWJFxX/spell_engine-neoforge-1.9.8%2B1.21.1.jar",
+      "sha512": "90af94bb1c07b0337b081268130d2d5d89def0b2092227cd1dcbf7e2b6dd1e00ceb86d11b30cb98fff25d232e805f470cd4eecad43d03ea1372c0b6cfa1647ff",
+      "license": "GPL-3.0-only",
+      "jarLicense": "GPL-3.0",
+      "gradle": [
+        "skillMods"
+      ],
+      "requires": [
+        "forgified_fabric_api",
+        "cloth_config",
+        "playeranimator",
+        "spell_power",
+        "accessories"
+      ],
+      "notes": "1.9.8 fixes a server crash when a melee skill broadcasts effects without Better Combat (upstream issue 174). AGENTS.md section 4 defers third-party magic systems until a design ADR: an open question in decision 0004."
+    },
+    {
+      "id": "spell-power",
+      "name": "Spell Power Attributes",
+      "modId": "spell_power",
+      "version": "1.4.4",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "spell-power",
+        "projectId": "8ooWzSQP",
+        "versionId": "iDoaN9RP"
+      },
+      "file": "spell_power-neoforge-1.4.4+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/8ooWzSQP/versions/iDoaN9RP/spell_power-neoforge-1.4.4%2B1.21.1.jar",
+      "sha512": "52573d81ce8c13a6069129633af9ca6c6afd31a0dcca6ef1067952475425ed19baa62a43a8d8a222a4883e4e17a467a9072f43c85fcb3f740ba4d7989d47aad9",
+      "license": "LGPL-3.0-only",
+      "jarLicense": "GPL-3.0",
+      "licenseNote": "UNRESOLVED: Modrinth states LGPL-3.0-only; the JAR's own neoforge.mods.toml says GPL-3.0.",
+      "gradle": [
+        "skillMods"
+      ],
+      "requires": [
+        "fabric_api_base"
+      ]
+    },
+    {
+      "id": "ranged-weapon-api",
+      "name": "Ranged Weapon API",
+      "modId": "ranged_weapon_api",
+      "version": "3.0.0",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "ranged-weapon-api",
+        "projectId": "AqaIIO6D",
+        "versionId": "WxNYN3Zh"
+      },
+      "file": "ranged_weapon_api-neoforge-3.0.0+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AqaIIO6D/versions/WxNYN3Zh/ranged_weapon_api-neoforge-3.0.0%2B1.21.1.jar",
+      "sha512": "e6a1c0de80b07f65874e2d9999ef7e98f7b5cce3c871a1bec7cbb74c693b34080563c25bd87c36fccd42f25c51dee183192e97d65ebd2c780a8a08adde13fd68",
+      "license": "MIT",
+      "gradle": [
+        "skillMods"
+      ]
+    },
+    {
+      "id": "forgified-fabric-api",
+      "name": "Forgified Fabric API",
+      "modId": "fabric_api",
+      "version": "0.116.15+2.3.6+1.21.1",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "forgified-fabric-api",
+        "projectId": "Aqlf1Shp",
+        "versionId": "C4eskNuR"
+      },
+      "file": "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Aqlf1Shp/versions/C4eskNuR/forgified-fabric-api-0.116.15%2B2.3.6%2B1.21.1.jar",
+      "sha512": "470ae4e8569484e6942a2f7e09a37ae58a58e0ad44f49f0d483db88024db19d41bfac3c68221c38623829871ade9d89bc5aa31cf0e682e798b2f9029b808011d",
+      "license": "Apache-2.0",
+      "gradle": [
+        "skillMods"
+      ],
+      "provides": [
+        "forgified_fabric_api",
+        "fabric_api_base"
+      ],
+      "notes": "One JAR carrying fabric_api, forgified_fabric_api and the embedded fabric_* modules, fabric_api_base among them."
+    },
+    {
+      "id": "playeranimator",
+      "name": "playerAnimator",
+      "modId": "playeranimator",
+      "version": "2.0.4",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "playeranimator",
+        "projectId": "gedNE4y2",
+        "versionId": "HJZB6bmA"
+      },
+      "file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
+      "sha512": "fc00450fb6c95ec1779021bdc726122dacb5915c6baddaacc981cd221b01b8db35f2a0dfde5d6fa6766d877266dc82f58854f571ea53cc5c4d468b80e1548a5f",
+      "license": "MIT",
+      "gradle": [
+        "skillMods"
+      ]
+    },
+    {
+      "id": "cloth-config",
+      "name": "Cloth Config API",
+      "modId": "cloth_config",
+      "version": "15.0.140",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "cloth-config",
+        "projectId": "9s6osm5g",
+        "versionId": "izKINKFg"
+      },
+      "file": "cloth-config-15.0.140-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar",
+      "sha512": "aaf9b010955b8cd294e5a92f069985b18729fd5e2cf22d351f1dff9680f15488688803ec41e77e941cbde130ceb535014ca4c868047d80ab69c2d508e216654d",
+      "license": "LGPL-3.0-only",
+      "jarLicense": "GNU LGPLv3",
+      "gradle": [
+        "skillMods"
+      ]
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "modId": "accessories",
+      "version": "1.1.0-beta.53",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "accessories",
+        "projectId": "jtmvUHXj",
+        "versionId": "Fb55Fgjz"
+      },
+      "file": "accessories-neoforge-1.1.0-beta.53+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/jtmvUHXj/versions/Fb55Fgjz/accessories-neoforge-1.1.0-beta.53%2B1.21.1.jar",
+      "sha512": "baafa9a5e48c17c243d45b6260095ffef2ad00e4e970aafc5b1ca9ab5f4a542b18b0fb35d4584318791edbaf00a3c44806f62062513d991383192aca4df27a07",
+      "license": "MIT",
+      "gradle": [
+        "skillMods"
+      ],
+      "requires": [
+        "owo"
+      ]
+    },
+    {
+      "id": "owo-lib",
+      "name": "oωo (owo-lib)",
+      "modId": "owo",
+      "version": "0.12.15.6-beta.1",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "owo-lib",
+        "projectId": "ccKDOlHs",
+        "versionId": "wbdHEItB"
+      },
+      "file": "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
+      "url": "https://cdn.modrinth.com/data/ccKDOlHs/versions/wbdHEItB/owo-lib-neoforge-0.12.15.6-beta.1%2B1.21.jar",
+      "sha512": "fc843ef350c4af6748d9fd6ecd3c28f96262cf46d46a8329029f49ea4f9eb87238113a8a415e8bba2c4f346c718bf450194f6f5823dfbf1ae7312529a81c3e5c",
+      "license": "MIT",
+      "gradle": [
+        "skillMods"
+      ]
+    },
+    {
+      "id": "curios",
+      "name": "Curios API",
+      "modId": "curios",
+      "version": "9.5.1",
+      "group": "skills",
+      "side": "both",
+      "source": {
+        "type": "modrinth",
+        "project": "curios",
+        "projectId": "vvuO3ImH",
+        "versionId": "yohfFbgD"
+      },
+      "file": "curios-neoforge-9.5.1+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/yohfFbgD/curios-neoforge-9.5.1%2B1.21.1.jar",
+      "sha512": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5",
+      "license": "LGPL-3.0-or-later",
+      "gradle": [
+        "skillMods"
+      ],
+      "keep": "No pinned mod requires it, in JAR metadata or on Modrinth (checked 2026-11-16). Staged with the skill playtest; removing it needs a client and server boot of the skill group first."
+    }
+  ],
+  "modules": [
+    {
+      "id": "npc",
+      "name": "NPC dialogue and prototype quests",
+      "origin": "RPGtestingNPC",
+      "standaloneModId": "rpgtestingnpc",
+      "packages": [
+        "dev.echoesofeverspring.npc",
+        "dev.echoesofeverspring.client.npc"
+      ],
+      "commonEntry": "dev.echoesofeverspring.npc.NpcDialogue",
+      "clientEntry": "dev.echoesofeverspring.client.npc.ClientHooks",
+      "groups": [
+        "npc-quests"
+      ],
+      "decision": "0001",
+      "keptIds": "NPC binding tags, config/rpgtestingnpc-dialogue.toml and config/rpgtestingnpc/, FTB chapter and task IDs (rpgtestingnpc:npc_supplies), voice sound locations, /rpgtestingnpc.",
+      "protocol": "Dialogue packets use the echoesofeverspring namespace."
+    },
+    {
+      "id": "tooltips",
+      "name": "Painted gear tooltip cards",
+      "origin": "tooltipRPGtesting (tooltips-only module)",
+      "standaloneModId": "tooltiprpg_tooltips",
+      "packages": [
+        "dev.echoesofeverspring.tooltip",
+        "dev.echoesofeverspring.client.tooltip"
+      ],
+      "clientEntry": "dev.echoesofeverspring.client.tooltip.RpgClient",
+      "groups": [
+        "tooltips"
+      ],
+      "decision": "0001",
+      "keptIds": "Item custom-data key tooltiprpg.",
+      "leftBehind": "tooltipRPGtesting/experimental-items: sample items, combat sandbox, abyss dimension and worm boss."
+    },
+    {
+      "id": "skills",
+      "name": "Everspring skill trees",
+      "origin": "EverspringSkillTree",
+      "standaloneModId": "everspring_skills",
+      "packages": [
+        "dev.echoesofeverspring.skills"
+      ],
+      "groups": [
+        "skills"
+      ],
+      "decision": "0002",
+      "keptIds": "The everspring_skills category and node IDs. Player skill state is stored by Pufferfish's Skills under those IDs.",
+      "notes": "Data-driven: the trees are Pufferfish's Skills category files. The only Java is the SkillTreeSmoke GameTest and two client mixins in the shared client.mixin package."
+    },
+    {
+      "id": "void",
+      "name": "The Void boss-stage dimension",
+      "origin": "MinecraftVoidWorld",
+      "standaloneModId": "voidworld",
+      "packages": [
+        "dev.echoesofeverspring.world.voidworld",
+        "dev.echoesofeverspring.client.voidworld"
+      ],
+      "commonEntry": "dev.echoesofeverspring.world.voidworld.VoidWorld",
+      "clientEntry": "dev.echoesofeverspring.client.voidworld.VoidWorldClient",
+      "groups": [],
+      "decision": "0003",
+      "keptIds": "voidworld:the_void, voidworld:void_floor, the voidworld:return_point attachment, /voidworld.",
+      "leftBehind": "The screenshot capture harness and the art generators."
+    },
+    {
+      "id": "fx",
+      "name": "MinecraftFx effect library",
+      "origin": "minecraftFx",
+      "standaloneModId": "minecraftfx",
+      "packages": [
+        "dev.echoesofeverspring.fx",
+        "dev.echoesofeverspring.client.fx"
+      ],
+      "commonEntry": "dev.echoesofeverspring.fx.MinecraftFx",
+      "clientEntry": "dev.echoesofeverspring.client.fx.EffectLibrary",
+      "groups": [
+        "fx"
+      ],
+      "decision": "0003",
+      "keptIds": "Every minecraftfx: effect, particle and sound ID, /fx.",
+      "protocol": "echoesofeverspring:play_effect, registrar version 4.",
+      "leftBehind": "The effect and sound generators (tools/)."
+    },
+    {
+      "id": "gui",
+      "name": "Spring/Abyss GUI skin and title screen",
+      "origin": "EchoesOfEverSpringGUI",
+      "standaloneModId": "everspring_gui",
+      "packages": [
+        "dev.echoesofeverspring.gui",
+        "dev.echoesofeverspring.client.gui"
+      ],
+      "clientEntry": "dev.echoesofeverspring.client.gui.EverspringGuiClient",
+      "groups": [
+        "title-screen"
+      ],
+      "decision": "0003",
+      "keptIds": "The everspring_gui theme folders, sprites and title-screen lang keys named by fancymenu/.",
+      "leftBehind": "The devtools mod with /everspring_gui_dev theme, and the fancyMenuPackConfig zip task."
+    }
+  ],
+  "sharedPackages": {
+    "dev.echoesofeverspring": "The single @Mod entry point. It calls each module's commonEntry.",
+    "dev.echoesofeverspring.registry": "Central registrations. Holds VoidRegistry today.",
+    "dev.echoesofeverspring.commands": "Operator commands that call a module's services. Holds VoidCommand today.",
+    "dev.echoesofeverspring.client.mixin": "Every client mixin, all listed in everspring_skills.mixins.json: two for the skills module, one for the gui module."
+  },
+  "clientBridges": {
+    "dev.echoesofeverspring.fx.MinecraftFx": "Reaches client.fx.EffectLibrary only inside lambdas: the packet handler runs on clients, and the suggestion provider checks FMLEnvironment.dist first.",
+    "dev.echoesofeverspring.gui.api.EverspringGuiApi": "Reaches client.gui.theme.ClientThemeController only after an FMLEnvironment.dist check."
+  },
+  "namespaces": {
+    "echoesofeverspring": {
+      "owner": "core",
+      "kind": "own",
+      "note": "The mod ID. New content, packet IDs, the GameTest structure and the tooltip card art."
+    },
+    "rpgtestingnpc": {
+      "owner": "npc",
+      "kind": "legacy"
+    },
+    "everspring_skills": {
+      "owner": "skills",
+      "kind": "legacy"
+    },
+    "voidworld": {
+      "owner": "void",
+      "kind": "legacy"
+    },
+    "minecraftfx": {
+      "owner": "fx",
+      "kind": "legacy"
+    },
+    "everspring_gui": {
+      "owner": "gui",
+      "kind": "legacy"
+    },
+    "minecraft": {
+      "owner": "void",
+      "kind": "overlay",
+      "note": "Tag additions only, replace: false. The dragon_immune and wither_immune block tags gain voidworld:void_floor."
+    },
+    "skill_tree_rpgs": {
+      "owner": "skills",
+      "kind": "overlay",
+      "note": "Replaces the layout and background of the pinned Skill Tree (RPG Series) Weapon Skills category. Its node definitions and mechanics stay upstream's."
+    }
+  }
+}

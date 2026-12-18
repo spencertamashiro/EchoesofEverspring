@@ -3,58 +3,124 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="tentativerpg"
+modId="echoesofeverspring"
 version="0.1.0"
-displayName="TentativeRPG"
-description="Configurable NPC dialogue, NPC-driven quests, and painted item tooltips."
+displayName="Echoes of Everspring"
+description="NPC dialogue and quests, skill trees, painted item tooltips, Spring/Abyss GUI skins, the Void dimension and the MinecraftFx effect library."
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.265,21.2)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="easy_npc"
 type="required"
 versionRange="[7.18.0,8)"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="ftbquests"
 type="required"
 versionRange="[2101.1.36,2102)"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="tooltipoverhaul"
 type="required"
 versionRange="[2.1.0]"
 ordering="AFTER"
 side="CLIENT"
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="puffish_skills"
 type="required"
 versionRange="[0.16.8]"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.tentativerpg]]
+[[dependencies.echoesofeverspring]]
 modId="skill_tree_rpgs"
 type="required"
 versionRange="[1.4.4]"
 ordering="AFTER"
+side="BOTH"
+
+[[dependencies.echoesofeverspring]]
+modId="lodestone"
+type="required"
+versionRange="[1.8.2,1.9)"
+ordering="AFTER"
+side="BOTH"
+
+# The title-screen layout is FancyMenu config; our Java imports none of its classes. FancyMenu itself needs Melody
+# and Konkrete.
+[[dependencies.echoesofeverspring]]
+modId="fancymenu"
+type="required"
+versionRange="[3.9.14,3.10)"
+ordering="NONE"
+side="CLIENT"
+
+# The standalone support mods are part of this JAR now. Installing one alongside would register the same blocks,
+# particles, dimension and GUI hooks twice.
+[[dependencies.echoesofeverspring]]
+modId="everspring_gui"
+type="incompatible"
+versionRange="[0,)"
+reason="Echoes of Everspring - GUI is included in Echoes of Everspring; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.echoesofeverspring]]
+modId="tooltiprpg_tooltips"
+type="incompatible"
+versionRange="[0,)"
+reason="Tooltip RPG - Tooltips is included in Echoes of Everspring; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.echoesofeverspring]]
+modId="rpgtestingnpc"
+type="incompatible"
+versionRange="[0,)"
+reason="RPGtestingNPC is included in Echoes of Everspring; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.echoesofeverspring]]
+modId="everspring_skills"
+type="incompatible"
+versionRange="[0,)"
+reason="The Everspring skill tree mod is included in Echoes of Everspring; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.echoesofeverspring]]
+modId="voidworld"
+type="incompatible"
+versionRange="[0,)"
+reason="Void World is included in Echoes of Everspring; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.echoesofeverspring]]
+modId="minecraftfx"
+type="incompatible"
+versionRange="[0,)"
+reason="MinecraftFx is included in Echoes of Everspring; remove the standalone JAR."
+ordering="NONE"
 side="BOTH"
 
 [[mixins]]

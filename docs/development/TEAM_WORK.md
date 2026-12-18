@@ -4,14 +4,14 @@ This is a proposed ownership map for parallel human development, not an assignme
 
 | Workstream | Main paths | Owns | Coordinate with |
 |---|---|---|---|
-| Platform and state | `src/main/java/dev/tentativerpg/{registry,player,networking,commands}/`, future root build files | Bootstrap, persistence, migrations, packet contracts | Every gameplay owner; client for sync |
-| Character progression | `src/main/java/dev/tentativerpg/{progression,classsystem,skills,stats}/` | Class identity, SP, unlocks, stat snapshots | Combat, equipment, UI |
-| Combat and abilities | `src/main/java/dev/tentativerpg/{combat,abilities,magic}/` | Damage, resources, cooldowns, casting | Progression, encounters, client |
-| Items and economy | `src/main/java/dev/tentativerpg/{equipment,items,economy}/` | Equipment, shops, atomic transactions | Combat, progression, story |
-| Campaign and travel | `src/main/java/dev/tentativerpg/{story,travel,map,world}/` | Story authority, region state, teleport permissions | World authors, client, economy |
-| Encounters and bosses | `src/main/java/dev/tentativerpg/{encounters,bosses}/` | Boss phases, threat and encounter lifecycle | Combat, campaign, world authors |
-| Client and art | `src/main/java/dev/tentativerpg/client/`, `src/main/resources/assets/`, `art/` | Screens, input, presentation and original assets | Packet and gameplay contract owners |
-| Integrations | `src/main/java/dev/tentativerpg/compat/`, `docs/compat-tests/` | Isolated adapters and compatibility evidence | Platform and affected gameplay owner |
+| Platform and state | `src/main/java/dev/echoesofeverspring/{registry,player,networking,commands}/`, future root build files | Bootstrap, persistence, migrations, packet contracts | Every gameplay owner; client for sync |
+| Character progression | `src/main/java/dev/echoesofeverspring/{progression,classsystem,skills,stats}/` | Class identity, SP, unlocks, stat snapshots | Combat, equipment, UI |
+| Combat and abilities | `src/main/java/dev/echoesofeverspring/{combat,abilities,magic}/` | Damage, resources, cooldowns, casting | Progression, encounters, client |
+| Items and economy | `src/main/java/dev/echoesofeverspring/{equipment,items,economy}/` | Equipment, shops, atomic transactions | Combat, progression, story |
+| Campaign and travel | `src/main/java/dev/echoesofeverspring/{story,travel,map,world}/` | Story authority, region state, teleport permissions | World authors, client, economy |
+| Encounters and bosses | `src/main/java/dev/echoesofeverspring/{encounters,bosses}/` | Boss phases, threat and encounter lifecycle | Combat, campaign, world authors |
+| Client and art | `src/main/java/dev/echoesofeverspring/client/`, `src/main/resources/assets/`, `art/` | Screens, input, presentation and original assets | Packet and gameplay contract owners |
+| Integrations | `src/main/java/dev/echoesofeverspring/compat/`, `docs/compat-tests/` | Isolated adapters and compatibility evidence | Platform and affected gameplay owner |
 | QA and release | `src/test/`, `docs/testing/` | Test evidence and mod release checks | All affected owners |
 
 ## Shared contracts

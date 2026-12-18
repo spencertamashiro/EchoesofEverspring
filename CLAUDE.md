@@ -1,6 +1,6 @@
-# CLAUDE.md — Claude Code & AI Agent Guide for `tentativeRPG`
+# CLAUDE.md — Claude Code & AI Agent Guide for `EchoesofEverspring`
 
-Welcome! This file configures Claude (Claude Code, IDE integrations, and conversational sessions) for working on **`tentativeRPG`** alongside co-contributors **Dylan** and **Spencer**.
+Welcome! This file configures Claude (Claude Code, IDE integrations, and conversational sessions) for working on **`EchoesofEverspring`** alongside co-contributors **Dylan** and **Spencer**.
 
 > **Binding Precedence:** [`AGENTS.md`](AGENTS.md) is the binding contract for all AI agents in this repository. This `CLAUDE.md` distills and structures those rules specifically for Claude workflows while linking directly to the canonical design and research documents. Never contradict [`AGENTS.md`](AGENTS.md).
 
@@ -12,7 +12,7 @@ Welcome! This file configures Claude (Claude Code, IDE integrations, and convers
   1. **One single custom NeoForge RPG mod JAR** containing all original RPG gameplay (classes, subclasses, 128-node skill trees, combat/damage math, Gold economy, story/quest state machine, Ether Tears & Fog-of-War map, ID Card GUI, Pocket Hub Pendant, and boss mechanics).
   2. **Future campaign and modpack:** The handcrafted Act I/II world and an eventual launcher-managed modpack are outside the current mod-development scope.
   3. **Dedicated Server Compatibility:** A dedicated server deployment is planned for multiplayer hosting. Keep this in mind across all architectural decisions: enforce strict client/server separation, guarantee headless dedicated server compatibility, prevent client-only classloading in common/server paths, and design for robust multiplayer synchronization and isolated player state.
-- **Target Platform Baseline:** Minecraft **1.21.1** / **NeoForge 21.1.x** / **Java 21** (verify `gradle.properties` once the NeoForge MDK is initialized; do not invent dynamic/unverified dependency versions).
+- **Target Platform Baseline:** Minecraft **1.21.1** / **NeoForge 21.1.x** / **Java 21**. The exact versions are pinned in `mods.lock.json` under `platform`; do not invent dynamic/unverified dependency versions.
 - **Never split gameplay into multiple custom mods.** External third-party mods are libraries or external content wrapped behind `compat/<modname>/` adapters.
 
 ---
@@ -26,7 +26,8 @@ Before writing or modifying code, always inspect:
 4. [`docs/SKILL_TREES.md`](docs/SKILL_TREES.md) — canonical 128-node skill trees, 8 subclasses, level gates, and combat formulas.
 5. [`docs/MOD_COMPATIBILITY_RESEARCH.md`](docs/MOD_COMPATIBILITY_RESEARCH.md) — third-party mod eligibility, licensing, and integration POC rules.
 6. [`UPDATES.md`](UPDATES.md) — project activity, recent changes, and detailed evolution logs.
-7. `docs/decisions/` *(when present)* — Architecture Decision Records (ADRs) take top design precedence.
+7. [`mods.lock.json`](mods.lock.json) and [`docs/development/MOD_INTEGRATION.md`](docs/development/MOD_INTEGRATION.md) — every pinned third-party mod, every merged module, and the procedure for changing either.
+8. [`docs/decisions/`](docs/decisions/README.md) — Architecture Decision Records (ADRs) take top design precedence once accepted. Check each record's status.
 
 ---
 
@@ -72,7 +73,7 @@ Before writing or modifying code, always inspect:
 
 ## 4. Repository Package & Directory Conventions
 
-When Java source is initialized, keep everything inside **one mod** under `src/main/java/<base_package>/` using focused subpackages:
+Keep everything inside **one mod** under `src/main/java/<base_package>/` using focused subpackages:
 - `registry` — DeferredRegisters for items, blocks, entities, attachments, menus, payloads
 - `player` — Player state attachments, ID Card data, persistent flags
 - `progression` — XP, levels (1–50), SP ledger (`49 SP` cap enforcement)
@@ -99,6 +100,8 @@ When Java source is initialized, keep everything inside **one mod** under `src/m
 
 ## 5. Third-Party Mod Integration Rules
 
+**Procedure:** follow [`docs/development/MOD_INTEGRATION.md`](docs/development/MOD_INTEGRATION.md). Pin mods only in [`mods.lock.json`](mods.lock.json); `gradlew build` fails when the code drifts from it. The project skill `.agents/skills/everspring-mod-integration` summarizes the steps.
+
 1. **Isolated Adapters (`compat/<modname>/`):** Core RPG classes (`stats`, `combat`, `story`, `skills`) must never directly import third-party mod internals. Guard optional integrations against eager JVM classloading when a mod is absent.
 2. **Mutually Exclusive Choices:**
    - **Combat:** Custom vanilla-event combat **OR** Better Combat **OR** Epic Fight (never combine Better Combat + Epic Fight).
@@ -113,7 +116,7 @@ When Java source is initialized, keep everything inside **one mod** under `src/m
 
 ## 6. Verification & Output Protocol for Every Task
 
-1. **Test Pure Logic First:** Whenever implementing stat math, armor set detection, skill point scarcity (`49 SP` max), node prerequisites, level gates (`25/27/30/35/40/45`), mutual exclusions, or idempotent reward transactions, write fast unit tests (`./gradlew test` once Gradle is initialized).
+1. **Test Pure Logic First:** Whenever implementing stat math, armor set detection, skill point scarcity (`49 SP` max), node prerequisites, level gates (`25/27/30/35/40/45`), mutual exclusions, or idempotent reward transactions, write fast unit tests (`./gradlew test`).
 2. **Client/Server Separation:** Never reference `net.minecraft.client.*` or client-only renderer classes in common/server code paths.
 3. **Honest Status Reporting:** Never claim a build, client run, dedicated server boot, or mod integration passed unless you actually executed the command and observed the log output.
 4. **Mandatory Task Summary Checklist (`AGENTS.md` §8):** At the end of every substantive task, explicitly report:
