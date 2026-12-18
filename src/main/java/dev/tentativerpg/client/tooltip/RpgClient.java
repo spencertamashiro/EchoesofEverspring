@@ -16,7 +16,6 @@ public final class RpgClient {
     public RpgClient() {
         NeoForge.EVENT_BUS.addListener(RpgClient::tooltip);
         NeoForge.EVENT_BUS.addListener(RpgClient::text);
-        NeoForge.EVENT_BUS.addListener(ContainerThemes::background);
     }
     private static void tooltip(RenderTooltipEvent.Pre event) {
         Gear gear=GearData.read(event.getItemStack());

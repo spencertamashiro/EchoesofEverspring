@@ -5,6 +5,28 @@ This document tracks detailed progress logs, milestone summaries, and architectu
 ---
 
 ## Update Log
+### [2026-11-16] One dependency lock and a mod integration standard
+
+- Branch `feature/merge-support-mods`, uncommitted, on top of the 2026-11-14 merge. [Decision 0004](docs/decisions/0004-mod-integration-standard.md) is proposed, not accepted.
+- **One lock.** [`mods.lock.json`](mods.lock.json) now declares all 21 third-party mods, the five dependency groups, the six merged modules, every resource namespace and the pinned platform. It replaces seven inline pins in `build.gradle` and `docs/development/skill-dependencies.lock.json`, which is removed; the link in the 2026-11-08 entry below now points to the new lock. FTB Library, FTB Teams and Architectury, which arrive through FTB Quests' POM, are pinned for the first time.
+- **Sourced values.** Mod IDs, license strings and required dependencies were read from each JAR's own `neoforge.mods.toml`. The SHA-512 of all 17 Modrinth files matched the Modrinth API. The four Maven files (FTB Quests, FTB Library, FTB Teams, Architectury) are hashed from the resolved files only.
+- **Build.** [`gradle/mod-lock.gradle`](gradle/mod-lock.gradle) resolves every mod from the lock. `gradlew verifyModLock` is part of `check` and fails on an unpinned or altered mod JAR, including a file staged under `run/skill-dependencies`. `gradlew modLockReport` prints what each resolved JAR declares. The `compileClasspath`, `runtimeClasspath` and `clientMods` dependency reports are identical to before the change. The `skillMods` report cannot show this, because it does not list staged file dependencies; that stack is covered by the hash check and by the GameTest run loading it.
+- **Enforcement.** `ModLockTest` adds eight unit tests that compare the lock with `neoforge.mods.toml`, the Gradle files, every import line, the client boundary, package and namespace ownership, and third-party mixins. Seven of the eight tests and both failure paths of `verifyModLock` were made to fail on purpose with one violation each, then everything was restored. `lockEntriesAreComplete`, the namespace comparison, the undeclared-bridge branch and the unknown-import branch were not exercised that way.
+- **Standard.** [The mod integration standard](docs/development/MOD_INTEGRATION.md) gives one checklist for adding a third-party mod and one for merging a sandbox mod. AGENTS.md §0 and §4, CLAUDE.md, CONTRIBUTING.md, the PR template and a new agent skill, `.agents/skills/everspring-mod-integration`, point to it.
+- **Findings recorded, not changed.** Curios is required by no locked mod. Spell Power's license differs between Modrinth (LGPL-3.0-only) and its JAR (GPL-3.0), like Lodestone's. Skill Tree (RPG Series) lists Ranged Weapon API as required on Modrinth but not in its JAR. Third-party imports sit in `npc/`, `fx/`, `client/fx/`, `client/mixin/` and `skills/`, not `compat/`. Decision 0004 lists these with the other deviations and open questions.
+- **Docs.** Guides that still said no build, test suite, MDK or decision record existed now describe the current state. `.gitignore` covers `bin/` and `.eclipse/`.
+- **Checks run.** `gradlew build` succeeded with 106 unit tests passing and 21 mods verified. `gradlew runGameTestServer` passed all 3 GameTests in each of two runs. The dedicated server and the client were not launched again. See the dated rows in the [compatibility matrix](docs/COMPATIBILITY_MATRIX.md).
+- No Java under `src/main` changed. No mod ID, namespace, packet, attachment, version range or run task changed.
+### [2026-11-14] Fold the Void, MinecraftFx and GUI skin into the JAR
+
+- Branch `feature/merge-support-mods`, uncommitted at the time of writing. [Decision 0003](docs/decisions/0003-support-mod-consolidation.md) is proposed, not accepted.
+- **The Void.** Ported the `voidworld:the_void` dimension, the invisible `voidworld:void_floor` block, `/voidworld enter|leave`, the saved return point and the client sky, water, fog and lightmap. The screenshot harness stayed behind.
+- **MinecraftFx.** Ported the 306-effect library with its sounds, the `/fx` command and the server API `MinecraftFx.play`. Lodestone 1.8.2 is a new required dependency on both sides. The effect packet is now `tentativerpg:play_effect`.
+- **GUI skin.** Ported the Spring/Abyss container, recipe-book and HUD skins, the theme API, the title-screen art and the FancyMenu layout. This replaces the rose-corner `ContainerThemes`; its rose PNGs moved to `art/textures/gui/rose-corners/`. FancyMenu 3.9.14 is a new required client dependency, with Melody and Konkrete. No code calls the theme API yet, so every session shows Spring.
+- **Already merged.** RPGtestingNPC, the tooltips-only module and EverspringSkillTree were compared file by file. Each source was equal to or older than this repository, so nothing was ported again. `tooltipRPGtesting/experimental-items` was left out on purpose.
+- Content keeps the `voidworld`, `minecraftfx` and `everspring_gui` namespaces. The six standalone mod IDs are declared incompatible. See the [support-mod guide](docs/development/SUPPORT_MODS.md) and the [Void rendering contract](docs/development/VOID_RENDERING.md).
+- Unit tests now run inside FML with the skill stack staged for the test launcher. 98 tests passed, up from 2. The dedicated dev server reached `Done` and logged the Void as loaded. The dev client reached the title screen with every mod loaded, 306 of 306 effects and FancyMenu's title layer registered.
+- Open: one of seven GameTest runs failed when Pufferfish's Skills rejected its own `puffish_skills:attribute` reward while loading the Everspring pack; it did not recur and its cause is unknown. Joining a world in the client was not verified: a copied save stopped at Minecraft's backup confirmation, which the new dimension triggers once. No effect, Void scene or themed screen was looked at in this merged build. Lodestone's license statement is inconsistent between its pages and its JAR.
 ### [2026-11-09] Fix the RPG Series melee-skill crash
 
 - Pinned Spell Engine 1.9.8 for Minecraft 1.21.1 on NeoForge. The release fixes [upstream issue #174](https://github.com/ZsoltMolnarrr/SpellEngine/issues/174), which caused a server crash when a melee skill broadcast effects without Better Combat installed.
@@ -18,7 +40,7 @@ This document tracks detailed progress logs, milestone summaries, and architectu
 ### [2026-11-08] Integrate Everspring skill-tree playtest
 
 - Folded the four Everspring class trees, Weapon Skills visual overlay, landscape assets, and client-only connector renderer into the single TentativeRPG JAR. The local standalone test project is no longer needed in the combined runtime.
-- Added pinned, separately resolved RPG Series dependencies. See the [dependency lock](docs/development/skill-dependencies.lock.json) and [renderer decision](docs/decisions/0002-rpg-series-skill-playtest.md).
+- Added pinned, separately resolved RPG Series dependencies. See the [dependency lock](mods.lock.json) and [renderer decision](docs/decisions/0002-rpg-series-skill-playtest.md).
 - Gradle build and two tooltip unit tests passed. All three dedicated GameTests passed, covering the NPC/quest integration and skill-tree purchase rules. See [features and playtest instructions](docs/development/COMBINED_PLAYTEST.md).
 
 

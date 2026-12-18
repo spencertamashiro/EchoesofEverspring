@@ -1,0 +1,16 @@
+{
+  "type": "voidworld:the_void",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "voidworld:the_void",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        { "block": "minecraft:air", "height": 64 },
+        { "block": "voidworld:void_floor", "height": 1 }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

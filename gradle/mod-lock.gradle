@@ -1,0 +1,145 @@
+// Third-party mods. mods.lock.json is the only place a mod is pinned; no build file names a mod coordinate.
+// Procedure for adding, bumping or removing one: docs/development/MOD_INTEGRATION.md.
+
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+ext.modLock = new JsonSlurper().parse(file('mods.lock.json'))
+
+configurations {
+    clientMods   // copied into run/client/mods only
+    skillMods    // copied into every run directory and the unit-test game directory
+}
+
+// A JAR staged by hand under run/skill-dependencies (ignored by Git) is used instead of the Modrinth download.
+// verifyModLock checks whichever file was used against the lock, so a stale or altered staged file fails the build.
+def stagingDir = file('run/skill-dependencies')
+def modrinthNotation = { entry -> "maven.modrinth:${entry.source.project}:${entry.source.versionId}".toString() }
+def notation = { entry ->
+    if (entry.source.type == 'maven') return entry.source.coordinate
+    def staged = new File(stagingDir, entry.file)
+    staged.isFile() ? files(staged) : modrinthNotation(entry)
+}
+
+dependencies {
+    modLock.mods.each { entry -> entry.gradle.each { configuration -> add(configuration, notation(entry)) } }
+}
+
+def modConfigurations = ['runtimeClasspath', 'clientMods', 'skillMods']
+def isModJar = { File jar ->
+    jar.name.endsWith('.jar') && new ZipFile(jar).withCloseable { it.getEntry('META-INF/neoforge.mods.toml') != null }
+}
+
+// Resolved mod JARs by lock entry id. Module artifacts are matched by coordinate, staged files by file name.
+// "unpinned" is every other resolved JAR that is a NeoForge mod, whatever host or POM it came from. NeoForge's own
+// artifacts are the platform, pinned by platform.neoforge.
+def resolveLockedFiles = {
+    def modules = [:]
+    def stagedFiles = [:]
+    modConfigurations.each { name ->
+        configurations.getByName(name).incoming.artifacts.artifacts.each { artifact ->
+            def component = artifact.id.componentIdentifier
+            if (component instanceof ModuleComponentIdentifier) {
+                modules["${component.group}:${component.module}:${component.version}".toString()] = artifact.file
+            } else if (artifact.file.parentFile == stagingDir) {
+                stagedFiles[artifact.file.name] = artifact.file
+            }
+        }
+    }
+    def found = [:]
+    modLock.mods.each { entry ->
+        def key = entry.source.type == 'maven' ? entry.source.coordinate : modrinthNotation(entry)
+        def resolved = modules.remove(key) ?: stagedFiles.remove(entry.file)
+        if (resolved != null) found[entry.id] = resolved
+    }
+    def unpinned = modules.findAll { key, jar -> !key.startsWith('net.neoforged') && isModJar(jar) }.keySet()
+    [found: found, unpinned: unpinned + stagedFiles.keySet()]
+}
+
+def sha512 = { File jar ->
+    def digest = MessageDigest.getInstance('SHA-512')
+    jar.withInputStream { stream ->
+        byte[] buffer = new byte[1 << 16]
+        for (int read = stream.read(buffer); read > 0; read = stream.read(buffer)) digest.update(buffer, 0, read)
+    }
+    digest.digest().encodeHex().toString()
+}
+
+def verifyModLock = tasks.register('verifyModLock') {
+    group = 'verification'
+    description = 'Fails when a resolved third-party mod JAR is missing from mods.lock.json or does not match its SHA-512.'
+    inputs.file('mods.lock.json')
+    doLast {
+        def resolved = resolveLockedFiles()
+        def problems = []
+        modLock.mods.each { entry ->
+            def jar = resolved.found[entry.id]
+            if (jar == null) {
+                problems << "${entry.id}: pinned in mods.lock.json but resolved by no configuration".toString()
+            } else if (sha512(jar) != entry.sha512) {
+                problems << "${entry.id}: ${jar} does not match the pinned SHA-512".toString()
+            }
+        }
+        resolved.unpinned.each { problems << "${it}: resolved but not pinned in mods.lock.json".toString() }
+        if (!problems.isEmpty()) {
+            throw new GradleException("mods.lock.json does not match the resolved mods:\n  " + problems.join('\n  ')
+                    + '\nSee docs/development/MOD_INTEGRATION.md.')
+        }
+        logger.lifecycle("mods.lock.json: ${modLock.mods.size()} mods verified by SHA-512.")
+    }
+}
+tasks.named('check') { dependsOn(verifyModLock) }
+
+// Values for a lock entry come from the artifact itself, never from memory: the mod ID, the license string and the
+// required dependencies are read out of each JAR's own META-INF/neoforge.mods.toml.
+tasks.register('modLockReport') {
+    group = 'help'
+    description = 'Prints file, SHA-512, mod IDs, license and declared dependencies of every resolved mod JAR.'
+    doLast {
+        def resolved = resolveLockedFiles()
+        modLock.mods.each { entry ->
+            def jar = resolved.found[entry.id]
+            println "\n${entry.id}"
+            if (jar == null) {
+                println '  NOT RESOLVED by runtimeClasspath, clientMods or skillMods'
+                return
+            }
+            println "  resolved  ${jar.name}"
+            println "  sha512    ${sha512(jar)}"
+            new ZipFile(jar).withCloseable { zip ->
+                def metadata = zip.getEntry('META-INF/neoforge.mods.toml')
+                if (metadata == null) {
+                    println '  no META-INF/neoforge.mods.toml: not a NeoForge mod JAR'
+                    return
+                }
+                def table = ''
+                def row = [:]
+                def flush = {
+                    if (table == 'mods') {
+                        println "  modId     ${row.modId}  (version ${row.version})"
+                    } else if (table.startsWith('dependencies.') && !(row.modId in ['neoforge', 'minecraft'])) {
+                        println "  ${(row.type ?: 'required').padRight(9)} ${row.modId} ${row.versionRange ?: ''} ${row.side ?: ''}"
+                    }
+                    row = [:]
+                }
+                zip.getInputStream(metadata).getText('UTF-8').eachLine { line ->
+                    def header = line =~ /^\s*\[\[([^\]]+)\]\]/
+                    def pair = line =~ /^\s*(\w+)\s*=\s*"([^"]*)"/
+                    if (header.find()) {
+                        flush()
+                        table = header.group(1).trim()
+                    } else if (pair.find()) {
+                        if (table.isEmpty() && pair.group(1) == 'license') println "  license   ${pair.group(2)}"
+                        row[pair.group(1)] = pair.group(2)
+                    }
+                }
+                flush()
+                def embedded = zip.entries().findAll { it.name.startsWith('META-INF/jarjar/') && it.name.endsWith('.jar') }
+                if (!embedded.isEmpty()) println "  embeds    ${embedded.size()} jar-in-jar files"
+            }
+        }
+        resolved.unpinned.each { println "\nNOT PINNED: ${it}" }
+    }
+}

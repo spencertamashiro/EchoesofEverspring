@@ -1,0 +1,7 @@
+{
+  "block.voidworld.void_floor": "Void Floor",
+  "commands.voidworld.missing_dimension": "The Void is not loaded in this world (data/voidworld/dimension/the_void.json was not applied)",
+  "commands.voidworld.already_inside": "%s is already in the Void",
+  "commands.voidworld.not_inside": "%s is not in the Void",
+  "commands.voidworld.moved": "Moved %s player(s)"
+}

@@ -6,7 +6,7 @@ license="All Rights Reserved"
 modId="tentativerpg"
 version="0.1.0"
 displayName="TentativeRPG"
-description="Configurable NPC dialogue, NPC-driven quests, and painted item tooltips."
+description="NPC dialogue and quests, skill trees, painted item tooltips, Spring/Abyss GUI skins, the Void dimension and the MinecraftFx effect library."
 
 [[dependencies.tentativerpg]]
 modId="neoforge"
@@ -55,6 +55,72 @@ modId="skill_tree_rpgs"
 type="required"
 versionRange="[1.4.4]"
 ordering="AFTER"
+side="BOTH"
+
+[[dependencies.tentativerpg]]
+modId="lodestone"
+type="required"
+versionRange="[1.8.2,1.9)"
+ordering="AFTER"
+side="BOTH"
+
+# The title-screen layout is FancyMenu config; our Java imports none of its classes. FancyMenu itself needs Melody
+# and Konkrete.
+[[dependencies.tentativerpg]]
+modId="fancymenu"
+type="required"
+versionRange="[3.9.14,3.10)"
+ordering="NONE"
+side="CLIENT"
+
+# The standalone support mods are part of this JAR now. Installing one alongside would register the same blocks,
+# particles, dimension and GUI hooks twice.
+[[dependencies.tentativerpg]]
+modId="everspring_gui"
+type="incompatible"
+versionRange="[0,)"
+reason="Echoes of Everspring - GUI is included in TentativeRPG; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tentativerpg]]
+modId="tooltiprpg_tooltips"
+type="incompatible"
+versionRange="[0,)"
+reason="Tooltip RPG - Tooltips is included in TentativeRPG; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tentativerpg]]
+modId="rpgtestingnpc"
+type="incompatible"
+versionRange="[0,)"
+reason="RPGtestingNPC is included in TentativeRPG; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tentativerpg]]
+modId="everspring_skills"
+type="incompatible"
+versionRange="[0,)"
+reason="The Everspring skill tree mod is included in TentativeRPG; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tentativerpg]]
+modId="voidworld"
+type="incompatible"
+versionRange="[0,)"
+reason="Void World is included in TentativeRPG; remove the standalone JAR."
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tentativerpg]]
+modId="minecraftfx"
+type="incompatible"
+versionRange="[0,)"
+reason="MinecraftFx is included in TentativeRPG; remove the standalone JAR."
+ordering="NONE"
 side="BOTH"
 
 [[mixins]]

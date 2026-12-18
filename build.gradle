@@ -8,7 +8,6 @@ plugins {
 
 group = 'dev.tentativerpg'
 version = '0.1.0'
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
     mavenCentral()
@@ -17,30 +16,19 @@ repositories {
     maven { url = 'https://maven.architectury.dev'; content { includeGroup 'dev.architectury' } }
 }
 
-configurations {
-    clientMods
-    skillMods
-}
+// Third-party mods are pinned in mods.lock.json and wired by gradle/mod-lock.gradle. Do not add a mod coordinate here.
+apply from: 'gradle/mod-lock.gradle'
 
-def skillLock = new JsonSlurper().parse(file('docs/development/skill-dependencies.lock.json'))
-def skillDependency = { entry ->
-    def staged = file("run/skill-dependencies/${entry.file}")
-    staged.isFile() ? files(staged) : "maven.modrinth:${entry.project}:${entry.id}"
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(modLock.platform.java)
 
 dependencies {
-    skillLock.each { entry -> skillMods(skillDependency(entry)) }
-    compileOnly skillDependency(skillLock.find { it.project == 'skills' })
-    clientMods 'maven.modrinth:tooltip-overhaul:j00qCZqC'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation 'maven.modrinth:easy-npc-core:9TVwS7rU'
-    implementation 'dev.ftb.mods:ftb-quests-neoforge:2101.1.36'
 }
 
 neoForge {
-    version = '21.1.265'
+    version = modLock.platform.neoforge
     runs {
         gameTestServer { type = 'gameTestServer'; gameDirectory = file('run/gametest'); systemProperty 'neoforge.enabledGameTestNamespaces', 'tentativerpg' }
         client {
@@ -50,9 +38,26 @@ neoForge {
         server { server(); gameDirectory = file('run/server'); programArgument '--nogui' }
     }
     mods { tentativerpg { sourceSet sourceSets.main } }
+    // Unit tests run inside FML with this mod loaded: the effect catalog test resolves its particle sheets from the
+    // registry. FML then needs every required mod, so installSkillMods_junit stages the skill stack for it below.
+    unitTest { enable(); testedMod = mods.tentativerpg }
 }
 
-tasks.named('test') { useJUnitPlatform() }
+tasks.named('test') {
+    useJUnitPlatform()
+    // Data and texture tests read the shipped resources from disk; the test JVM's working directory is not the project.
+    systemProperty 'voidworld.resources', file('src/main/resources').absolutePath
+    // The effect catalog test checks every shipped effect file and its sound.
+    systemProperty 'minecraftfx.effects', file('src/main/resources/assets/minecraftfx/fx').absolutePath
+    // GUI theme and FancyMenu layout validation reads the project tree directly.
+    systemProperty 'everspring_gui.projectDir', projectDir.absolutePath
+    // ModLockTest checks the sources, neoforge.mods.toml and the resources against mods.lock.json.
+    systemProperty 'tentativerpg.projectDir', projectDir.absolutePath
+    // It reads source text, so an import-only edit must rerun it even when the compiled classes are unchanged.
+    inputs.file('mods.lock.json')
+    inputs.files(fileTree('gradle') { include '*.gradle' }, 'build.gradle', 'settings.gradle')
+    inputs.files(fileTree('src/main/java') { include '**/*.java' }, fileTree('src/test/java') { include '**/*.java' })
+}
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
@@ -117,6 +122,50 @@ tasks.matching { it.name == 'runClient' }.configureEach {
     dependsOn(installClientMods)
 }
 
+// FancyMenu reads layouts only from <game>/config/fancymenu, never from a mod JAR. The fancymenu/ tree is the
+// source of the title-screen layout. Dev client only: never overwrites an existing layout unless -PrefreshLayout
+// is given, seeds options.txt only when FancyMenu has not created one yet, and only appends the TitleScreen entry
+// to customizablemenus.txt when it is missing.
+def fancyMenuSource = file('fancymenu')
+def fancyMenuTarget = file('run/client/config/fancymenu')
+tasks.register('installFancyMenuLayout') {
+    description = 'Installs the Everspring title-screen layout into run/client/config/fancymenu.'
+    inputs.dir(fancyMenuSource)
+    doLast {
+        boolean refresh = project.hasProperty('refreshLayout')
+        def options = new File(fancyMenuTarget, 'options.txt')
+        if (!options.exists()) {
+            fancyMenuTarget.mkdirs()
+            options.bytes = new File(fancyMenuSource, 'options.txt').bytes
+            logger.lifecycle("FancyMenu options seeded (welcome screen and editor overlay off): ${options}")
+        } else if (options.getText('UTF-8').contains("show_customization_overlay = 'true'")) {
+            logger.warn("FancyMenu editor overlay is enabled in ${options}; players should get show_customization_overlay = 'false'.")
+        }
+        def layoutSource = new File(fancyMenuSource, 'customization')
+        def layoutTarget = new File(fancyMenuTarget, 'customization')
+        layoutTarget.mkdirs()
+        layoutSource.listFiles().findAll { it.name.endsWith('.txt') }.each { f ->
+            def out = new File(layoutTarget, f.name)
+            if (!out.exists() || refresh) {
+                out.bytes = f.bytes
+                logger.lifecycle("FancyMenu layout installed: ${out}")
+            } else {
+                logger.lifecycle("FancyMenu layout kept (exists; use -PrefreshLayout to replace): ${out}")
+            }
+        }
+        def menus = new File(fancyMenuTarget, 'customizablemenus.txt')
+        def required = new File(fancyMenuSource, 'customizablemenus.txt').readLines()
+                .collect { it.trim() }.findAll { it.endsWith('{') }.collect { it[0..-2].trim() }
+        def existing = menus.exists() ? menus.getText('UTF-8') : 'type = customizablemenus\n\n'
+        def missing = required.findAll { cls -> !existing.readLines().any { it.trim().replaceAll('\\s', '') == cls + '{' } }
+        if (!menus.exists() || !missing.isEmpty()) {
+            menus.setText(existing + missing.collect { "${it} {\n}\n\n" }.join(''), 'UTF-8')
+            logger.lifecycle("FancyMenu customization enabled for: ${missing ?: required}")
+        }
+    }
+}
+tasks.matching { it.name == 'runClient' }.configureEach { dependsOn 'installFancyMenuLayout' }
+
 ['client', 'gametest', 'server'].each { instance ->
     def stage = tasks.register("installSkillMods_${instance}", Copy) {
         from configurations.skillMods
@@ -125,6 +174,13 @@ tasks.matching { it.name == 'runClient' }.configureEach {
     def taskName = instance == 'gametest' ? 'runGameTestServer' : "run${instance.capitalize()}"
     tasks.named(taskName) { dependsOn(stage) }
 }
+
+// The FML unit-test launcher uses build/minecraft-junit as its game directory and reads mods from there.
+def installSkillModsJunit = tasks.register('installSkillMods_junit', Copy) {
+    from configurations.skillMods
+    into layout.buildDirectory.dir('minecraft-junit/mods')
+}
+tasks.named('test') { dependsOn(installSkillModsJunit) }
 
 if (providers.gradleProperty('playtestWorld').isPresent()) {
     neoForge.runs.named('client') {

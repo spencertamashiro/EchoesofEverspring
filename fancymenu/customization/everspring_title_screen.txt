@@ -1,0 +1,252 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 0
+  is_enabled = true
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  background_type = image
+  instance_identifier = everspring_title_background
+  show_background = true
+  image_path = [source:location]everspring_gui:textures/gui/title/background.png
+  slide = false
+  repeat_texture = false
+  parallax = true
+  parallax_intensity_x = 0.012
+  parallax_intensity_y = 0.012
+  invert_parallax = true
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  element_type = image
+  instance_identifier = everspring_title_plate
+  source = [source:location]everspring_gui:textures/gui/title/plate.png
+  anchor_point = mid-centered
+  x = -140
+  y = -76
+  width = 280
+  height = 48
+  stay_on_screen = false
+  repeat_texture = false
+  nine_slice_texture = false
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = everspring_title_name
+  source = ^^^%n%{"placeholder":"local","values":{"key":"everspring_gui.title_screen.name"}}%n%^^^
+  source_mode = direct
+  anchor_point = mid-centered
+  x = -140
+  y = -62
+  width = 280
+  height = 20
+  stay_on_screen = false
+  scale = 2.0
+  base_color = #F7EAC0
+  shadow = true
+  parse_markdown = true
+  auto_line_wrapping = false
+  enable_scrolling = false
+  text_border = 0
+  line_spacing = 0
+  interactable = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = mid-centered
+  x = -100
+  y = -18
+  width = 200
+  height = 20
+  is_hidden = false
+  label = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.play"}}
+  hoverlabel = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.play.hover"}}
+  description = {"placeholder":"local","values":{"key":"menu.singleplayer"}}
+  backgroundnormal = [source:location]everspring_gui:textures/gui/title/button_normal.png
+  backgroundhovered = [source:location]everspring_gui:textures/gui/title/button_hover.png
+  background_texture_inactive = [source:location]everspring_gui:textures/gui/title/button_inactive.png
+  nine_slice_custom_background = false
+  label_base_color = #EFE4C2
+  label_hover_color = #FFF4CC
+  label_shadow = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = mid-centered
+  x = -100
+  y = 6
+  width = 200
+  height = 20
+  is_hidden = false
+  label = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.multiplayer"}}
+  hoverlabel = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.multiplayer.hover"}}
+  description = {"placeholder":"local","values":{"key":"menu.multiplayer"}}
+  backgroundnormal = [source:location]everspring_gui:textures/gui/title/button_normal.png
+  backgroundhovered = [source:location]everspring_gui:textures/gui/title/button_hover.png
+  background_texture_inactive = [source:location]everspring_gui:textures/gui/title/button_inactive.png
+  nine_slice_custom_background = false
+  label_base_color = #EFE4C2
+  label_hover_color = #FFF4CC
+  label_shadow = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = mid-centered
+  x = -100
+  y = 30
+  width = 200
+  height = 20
+  is_hidden = false
+  label = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.options"}}
+  hoverlabel = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.options.hover"}}
+  description = {"placeholder":"local","values":{"key":"menu.options"}}
+  backgroundnormal = [source:location]everspring_gui:textures/gui/title/button_normal.png
+  backgroundhovered = [source:location]everspring_gui:textures/gui/title/button_hover.png
+  background_texture_inactive = [source:location]everspring_gui:textures/gui/title/button_inactive.png
+  nine_slice_custom_background = false
+  label_base_color = #EFE4C2
+  label_hover_color = #FFF4CC
+  label_shadow = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = mid-centered
+  x = -100
+  y = 54
+  width = 200
+  height = 20
+  is_hidden = false
+  label = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.quit"}}
+  hoverlabel = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.quit.hover"}}
+  description = {"placeholder":"local","values":{"key":"menu.quit"}}
+  backgroundnormal = [source:location]everspring_gui:textures/gui/title/button_normal.png
+  backgroundhovered = [source:location]everspring_gui:textures/gui/title/button_hover.png
+  background_texture_inactive = [source:location]everspring_gui:textures/gui/title/button_inactive.png
+  nine_slice_custom_background = false
+  label_base_color = #EFE4C2
+  label_hover_color = #FFF4CC
+  label_shadow = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 376388
+  anchor_point = mid-centered
+  x = -126
+  y = 54
+  width = 20
+  height = 20
+  is_hidden = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 604388
+  anchor_point = mid-centered
+  x = 106
+  y = 54
+  width = 20
+  height = 20
+  is_hidden = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = forge_titlescreen_mods_button
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_branding_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_realms_notification_icons_widget
+  is_hidden = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = everspring_version_tag
+  source = |||%n%{"placeholder":"loadername"} {"placeholder":"mcversion"}%n%|||
+  source_mode = direct
+  anchor_point = top-right
+  x = -164
+  y = 3
+  width = 160
+  height = 20
+  stay_on_screen = false
+  scale = 1.0
+  base_color = #D9CCF0
+  shadow = true
+  parse_markdown = true
+  auto_line_wrapping = false
+  enable_scrolling = false
+  text_border = 0
+  line_spacing = 0
+  interactable = false
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = everspring_crest_label
+  source = {"placeholder":"local","values":{"key":"everspring_gui.title_screen.crest"}}
+  source_mode = direct
+  anchor_point = bottom-left
+  x = 3
+  y = -12
+  width = 160
+  height = 20
+  stay_on_screen = false
+  scale = 1.0
+  base_color = #F2DE9A
+  shadow = true
+  parse_markdown = true
+  auto_line_wrapping = false
+  enable_scrolling = false
+  text_border = 0
+  line_spacing = 0
+  interactable = false
+}

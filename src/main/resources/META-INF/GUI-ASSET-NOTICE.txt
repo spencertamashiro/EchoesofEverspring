@@ -1,9 +1,37 @@
 GUI assets
 ==========
-The rose and thorn corner ornaments are original artwork generated from the
-hand-authored pixel masks in tools/generate-container-themes.py (project MIT license).
+Paths below are inside assets/everspring_gui/textures/ unless stated otherwise.
 
-Container panel and GUI sprite variants are palette adaptations of the Minecraft
-Java Edition 1.21.1 GUI artwork, copyright Mojang Studios / Microsoft. They preserve
-the original layout and visual symbols for compatibility; the underlying Minecraft
-artwork is not relicensed under this project's MIT license. Requires Minecraft.
+Original artwork (project MIT license)
+--------------------------------------
+These files were generated from scratch by the Everspring GUI project's generate-everspring-art.py.
+No Minecraft pixels are read or copied.
+  gui/title/                                  title-screen background, title plate, menu buttons
+  gui/sprites/themes/<theme>/hud/             hotbar, selection, offhand, experience bar
+  gui/themes/<theme>/decor/                   container corner ornaments (rose/vine, crystal/thorn)
+
+Palette adaptations of Minecraft artwork (NOT MIT)
+--------------------------------------------------
+These files are recolors of Minecraft Java Edition 1.21.1 GUI artwork, copyright Mojang Studios /
+Microsoft. The Everspring GUI project's generate-container-themes.py makes them from a locally
+installed Minecraft resources JAR.
+  gui/themes/<theme>/container/               container panels, including creative inventory tabs
+  gui/sprites/themes/<theme>/container/       container sprites (slots, arrows, flames, ...)
+  gui/sprites/themes/<theme>/recipe_book/     recipe book sprites
+They keep the original layout and symbols so that slots and hit boxes still line up. The
+underlying Minecraft artwork is not relicensed under this project's MIT license, and these files
+require Minecraft.
+
+Earlier rose and thorn corner ornaments
+---------------------------------------
+The rose_*.png corner ornaments that this JAR used to ship under
+assets/tentativerpg/textures/gui/themes/ are original artwork generated from the hand-authored
+pixel masks in the tooltip project's generate-container-themes.py (project MIT license). They are no
+longer shipped as separate files. Their sources are kept in the repository under
+art/textures/gui/rose-corners/, and scaled copies remain in the skill atlases; see
+EVERSPRING-ART-NOTICE.txt.
+
+Tooltip animation atlases
+-------------------------
+assets/tentativerpg/textures/fx/ contains PixelFX renders (MIT). See META-INF/PIXELFX-NOTICE.md and
+PIXELFX-LICENSE.txt.
