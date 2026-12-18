@@ -1,6 +1,6 @@
-# CLAUDE.md — Claude Code & AI Agent Guide for `tentativeRPG`
+# CLAUDE.md — Claude Code & AI Agent Guide for `EchoesofEverspring`
 
-Welcome! This file configures Claude (Claude Code, IDE integrations, and conversational sessions) for working on **`tentativeRPG`** alongside co-contributors **Dylan** and **Spencer**.
+Welcome! This file configures Claude (Claude Code, IDE integrations, and conversational sessions) for working on **`EchoesofEverspring`** alongside co-contributors **Dylan** and **Spencer**.
 
 > **Binding Precedence:** [`AGENTS.md`](AGENTS.md) is the binding contract for all AI agents in this repository. This `CLAUDE.md` distills and structures those rules specifically for Claude workflows while linking directly to the canonical design and research documents. Never contradict [`AGENTS.md`](AGENTS.md).
 

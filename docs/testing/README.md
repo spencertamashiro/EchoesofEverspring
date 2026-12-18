@@ -4,7 +4,7 @@
 
 | Layer | Location/evidence | Required coverage |
 |---|---|---|
-| Architecture | `src/test/java/dev/tentativerpg/architecture/ModLockTest.java`, `gradlew verifyModLock` | Code, `neoforge.mods.toml`, build files and resources agree with `mods.lock.json`; resolved mod JARs match their hashes |
+| Architecture | `src/test/java/dev/echoesofeverspring/architecture/ModLockTest.java`, `gradlew verifyModLock` | Code, `neoforge.mods.toml`, build files and resources agree with `mods.lock.json`; resolved mod JARs match their hashes |
 | Pure unit tests | `src/test/java/`, `src/test/resources/` | 49-SP scarcity, prerequisites/exclusivity, armor identity, modifier caps, proc guards, idempotent transactions |
 | Loader integration | Source set selected by actual MDK | Registration, serialization, resource validation and optional-mod absence |
 | Multiplayer | Dated reports in this directory | Two isolated players, reconnect, death, dimension changes, restart and migrations |

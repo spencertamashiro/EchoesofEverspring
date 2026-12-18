@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "about": "Single source of truth for every third-party mod this project links or runs with, and for every system merged into the TentativeRPG JAR. build.gradle resolves dependencies from this file, 'gradlew verifyModLock' checks the hashes, and ModLockTest fails the build when the code, neoforge.mods.toml or the resources drift from it. Procedure: docs/development/MOD_INTEGRATION.md. Decision: docs/decisions/0004-mod-integration-standard.md.",
+  "about": "Single source of truth for every third-party mod this project links or runs with, and for every system merged into the Echoes of Everspring JAR. build.gradle resolves dependencies from this file, 'gradlew verifyModLock' checks the hashes, and ModLockTest fails the build when the code, neoforge.mods.toml or the resources drift from it. Procedure: docs/development/MOD_INTEGRATION.md. Decision: docs/decisions/0004-mod-integration-standard.md.",
   "platform": {
     "minecraft": "1.21.1",
     "neoforge": "21.1.265",
@@ -92,7 +92,7 @@
         "dev.ftb.mods.ftbquests"
       ],
       "allowedIn": [
-        "dev.tentativerpg.npc"
+        "dev.echoesofeverspring.npc"
       ],
       "notes": "Presentation and team progress only (AGENTS.md section 4). Its imports live in npc/, not compat/ftbquests/: a known deviation listed in decision 0004."
     },
@@ -120,7 +120,7 @@
         "dev.ftb.mods.ftblibrary"
       ],
       "allowedIn": [
-        "dev.tentativerpg.npc"
+        "dev.echoesofeverspring.npc"
       ],
       "notes": "Resolved through FTB Quests' POM. AGENTS.md section 4: FTB XMod Compat 21.1.14 would need FTB Library 2101.1.38 or newer; XMod Compat is not installed."
     },
@@ -228,8 +228,8 @@
         "team.lodestar.lodestone"
       ],
       "allowedIn": [
-        "dev.tentativerpg.fx",
-        "dev.tentativerpg.client.fx"
+        "dev.echoesofeverspring.fx",
+        "dev.echoesofeverspring.client.fx"
       ],
       "notes": "Lodestone's own Maven carries only numbered CI builds, so the published release file is pinned through Modrinth."
     },
@@ -342,11 +342,11 @@
         "net.puffish.skillsmod"
       ],
       "allowedIn": [
-        "dev.tentativerpg.client.mixin",
-        "dev.tentativerpg.skills"
+        "dev.echoesofeverspring.client.mixin",
+        "dev.echoesofeverspring.skills"
       ],
       "mixins": [
-        "dev.tentativerpg.client.mixin.ConnectionRendererMixin"
+        "dev.echoesofeverspring.client.mixin.ConnectionRendererMixin"
       ],
       "notes": "Owns the skill menu, point spending and unlock state. The client mixin patches its connection renderer, so the version is pinned exactly (decision 0002)."
     },
@@ -607,17 +607,17 @@
       "origin": "RPGtestingNPC",
       "standaloneModId": "rpgtestingnpc",
       "packages": [
-        "dev.tentativerpg.npc",
-        "dev.tentativerpg.client.npc"
+        "dev.echoesofeverspring.npc",
+        "dev.echoesofeverspring.client.npc"
       ],
-      "commonEntry": "dev.tentativerpg.npc.NpcDialogue",
-      "clientEntry": "dev.tentativerpg.client.npc.ClientHooks",
+      "commonEntry": "dev.echoesofeverspring.npc.NpcDialogue",
+      "clientEntry": "dev.echoesofeverspring.client.npc.ClientHooks",
       "groups": [
         "npc-quests"
       ],
       "decision": "0001",
       "keptIds": "NPC binding tags, config/rpgtestingnpc-dialogue.toml and config/rpgtestingnpc/, FTB chapter and task IDs (rpgtestingnpc:npc_supplies), voice sound locations, /rpgtestingnpc.",
-      "protocol": "Dialogue packets use the tentativerpg namespace."
+      "protocol": "Dialogue packets use the echoesofeverspring namespace."
     },
     {
       "id": "tooltips",
@@ -625,10 +625,10 @@
       "origin": "tooltipRPGtesting (tooltips-only module)",
       "standaloneModId": "tooltiprpg_tooltips",
       "packages": [
-        "dev.tentativerpg.tooltip",
-        "dev.tentativerpg.client.tooltip"
+        "dev.echoesofeverspring.tooltip",
+        "dev.echoesofeverspring.client.tooltip"
       ],
-      "clientEntry": "dev.tentativerpg.client.tooltip.RpgClient",
+      "clientEntry": "dev.echoesofeverspring.client.tooltip.RpgClient",
       "groups": [
         "tooltips"
       ],
@@ -642,7 +642,7 @@
       "origin": "EverspringSkillTree",
       "standaloneModId": "everspring_skills",
       "packages": [
-        "dev.tentativerpg.skills"
+        "dev.echoesofeverspring.skills"
       ],
       "groups": [
         "skills"
@@ -657,11 +657,11 @@
       "origin": "MinecraftVoidWorld",
       "standaloneModId": "voidworld",
       "packages": [
-        "dev.tentativerpg.world.voidworld",
-        "dev.tentativerpg.client.voidworld"
+        "dev.echoesofeverspring.world.voidworld",
+        "dev.echoesofeverspring.client.voidworld"
       ],
-      "commonEntry": "dev.tentativerpg.world.voidworld.VoidWorld",
-      "clientEntry": "dev.tentativerpg.client.voidworld.VoidWorldClient",
+      "commonEntry": "dev.echoesofeverspring.world.voidworld.VoidWorld",
+      "clientEntry": "dev.echoesofeverspring.client.voidworld.VoidWorldClient",
       "groups": [],
       "decision": "0003",
       "keptIds": "voidworld:the_void, voidworld:void_floor, the voidworld:return_point attachment, /voidworld.",
@@ -673,17 +673,17 @@
       "origin": "minecraftFx",
       "standaloneModId": "minecraftfx",
       "packages": [
-        "dev.tentativerpg.fx",
-        "dev.tentativerpg.client.fx"
+        "dev.echoesofeverspring.fx",
+        "dev.echoesofeverspring.client.fx"
       ],
-      "commonEntry": "dev.tentativerpg.fx.MinecraftFx",
-      "clientEntry": "dev.tentativerpg.client.fx.EffectLibrary",
+      "commonEntry": "dev.echoesofeverspring.fx.MinecraftFx",
+      "clientEntry": "dev.echoesofeverspring.client.fx.EffectLibrary",
       "groups": [
         "fx"
       ],
       "decision": "0003",
       "keptIds": "Every minecraftfx: effect, particle and sound ID, /fx.",
-      "protocol": "tentativerpg:play_effect, registrar version 4.",
+      "protocol": "echoesofeverspring:play_effect, registrar version 4.",
       "leftBehind": "The effect and sound generators (tools/)."
     },
     {
@@ -692,10 +692,10 @@
       "origin": "EchoesOfEverSpringGUI",
       "standaloneModId": "everspring_gui",
       "packages": [
-        "dev.tentativerpg.gui",
-        "dev.tentativerpg.client.gui"
+        "dev.echoesofeverspring.gui",
+        "dev.echoesofeverspring.client.gui"
       ],
-      "clientEntry": "dev.tentativerpg.client.gui.EverspringGuiClient",
+      "clientEntry": "dev.echoesofeverspring.client.gui.EverspringGuiClient",
       "groups": [
         "title-screen"
       ],
@@ -705,17 +705,17 @@
     }
   ],
   "sharedPackages": {
-    "dev.tentativerpg": "The single @Mod entry point. It calls each module's commonEntry.",
-    "dev.tentativerpg.registry": "Central registrations. Holds VoidRegistry today.",
-    "dev.tentativerpg.commands": "Operator commands that call a module's services. Holds VoidCommand today.",
-    "dev.tentativerpg.client.mixin": "Every client mixin, all listed in everspring_skills.mixins.json: two for the skills module, one for the gui module."
+    "dev.echoesofeverspring": "The single @Mod entry point. It calls each module's commonEntry.",
+    "dev.echoesofeverspring.registry": "Central registrations. Holds VoidRegistry today.",
+    "dev.echoesofeverspring.commands": "Operator commands that call a module's services. Holds VoidCommand today.",
+    "dev.echoesofeverspring.client.mixin": "Every client mixin, all listed in everspring_skills.mixins.json: two for the skills module, one for the gui module."
   },
   "clientBridges": {
-    "dev.tentativerpg.fx.MinecraftFx": "Reaches client.fx.EffectLibrary only inside lambdas: the packet handler runs on clients, and the suggestion provider checks FMLEnvironment.dist first.",
-    "dev.tentativerpg.gui.api.EverspringGuiApi": "Reaches client.gui.theme.ClientThemeController only after an FMLEnvironment.dist check."
+    "dev.echoesofeverspring.fx.MinecraftFx": "Reaches client.fx.EffectLibrary only inside lambdas: the packet handler runs on clients, and the suggestion provider checks FMLEnvironment.dist first.",
+    "dev.echoesofeverspring.gui.api.EverspringGuiApi": "Reaches client.gui.theme.ClientThemeController only after an FMLEnvironment.dist check."
   },
   "namespaces": {
-    "tentativerpg": {
+    "echoesofeverspring": {
       "owner": "core",
       "kind": "own",
       "note": "The mod ID. New content, packet IDs, the GameTest structure and the tooltip card art."

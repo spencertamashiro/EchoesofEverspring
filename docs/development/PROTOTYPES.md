@@ -1,6 +1,6 @@
 # NPC and tooltip prototypes
 
-TentativeRPG 0.1.0 combines the NPC dialogue and quest prototype from `RPGtestingNPC` with the standalone `tooltips-only` module from `tooltipRPGtesting`. The bundled NPCs and quests are sample content for development worlds.
+Echoes of Everspring 0.1.0 combines the NPC dialogue and quest prototype from `RPGtestingNPC` with the standalone `tooltips-only` module from `tooltipRPGtesting`. The bundled NPCs and quests are sample content for development worlds.
 
 ## Build and try it
 
@@ -11,7 +11,7 @@ Use Java 21 with Minecraft 1.21.1 and NeoForge 21.1.265. From the repository roo
 
 ## Dependencies
 
-The Gradle runs resolve every dependency from its publisher. [`mods.lock.json`](../../mods.lock.json) pins each one with its version, official download, SHA-512, license and the mods it requires; `gradlew modLockReport` prints what was resolved. For an external game instance, install the same files alongside the TentativeRPG JAR.
+The Gradle runs resolve every dependency from its publisher. [`mods.lock.json`](../../mods.lock.json) pins each one with its version, official download, SHA-512, license and the mods it requires; `gradlew modLockReport` prints what was resolved. For an external game instance, install the same files alongside the Echoes of Everspring JAR.
 
 This prototype uses the `npc-quests` group (Easy NPC Core, FTB Quests, FTB Library, FTB Teams, Architectury API) on both sides and the `tooltips` group (Tooltip Overhaul) on the client. Easy NPC's MIT license and Tooltip Overhaul's GPL-3.0 cover code only; their assets have separate terms. The FTB mods are All Rights Reserved. To change a dependency, follow the [mod integration standard](MOD_INTEGRATION.md).
 
@@ -19,4 +19,4 @@ This prototype uses the `npc-quests` group (Easy NPC Core, FTB Quests, FTB Libra
 
 ## Prototype data
 
-Replace the standalone RPGtestingNPC and Tooltip RPG - Tooltips JARs with TentativeRPG on both ends of a multiplayer connection. Keep Tooltip Overhaul on the client. It retains the prototype's NPC tags, server config paths, FTB chapter and task IDs, voice resource locations, and tooltip item data key. It uses TentativeRPG packet IDs, so use matching JAR versions on both ends. The NPC system can spawn residents in response to operator commands and initializes the bundled FTB chapter files in the instance config.
+Replace the standalone RPGtestingNPC and Tooltip RPG - Tooltips JARs with Echoes of Everspring on both ends of a multiplayer connection. Keep Tooltip Overhaul on the client. It retains the prototype's NPC tags, server config paths, FTB chapter and task IDs, voice resource locations, and tooltip item data key. It uses Echoes of Everspring packet IDs, so use matching JAR versions on both ends. The NPC system can spawn residents in response to operator commands and initializes the bundled FTB chapter files in the instance config.

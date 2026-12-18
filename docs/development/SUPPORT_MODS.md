@@ -1,8 +1,8 @@
 # Merged support mods
 
-TentativeRPG now contains three more systems that began as standalone sandboxes: the Void dimension, the MinecraftFx effect library and the Spring/Abyss GUI skin. [Decision 0003](../decisions/0003-support-mod-consolidation.md) records why and how. The NPC, tooltip and skill-tree prototypes were merged earlier; see [the prototype guide](PROTOTYPES.md) and [the combined playtest](COMBINED_PLAYTEST.md).
+Echoes of Everspring now contains three more systems that began as standalone sandboxes: the Void dimension, the MinecraftFx effect library and the Spring/Abyss GUI skin. [Decision 0003](../decisions/0003-support-mod-consolidation.md) records why and how. The NPC, tooltip and skill-tree prototypes were merged earlier; see [the prototype guide](PROTOTYPES.md) and [the combined playtest](COMBINED_PLAYTEST.md).
 
-Each system keeps the content namespace of its old mod ID. The Java lives under `dev.tentativerpg` and the mod ID is `tentativerpg`.
+Each system keeps the content namespace of its old mod ID. The Java lives under `dev.echoesofeverspring` and the mod ID is `echoesofeverspring`.
 
 | System | Common code | Client code | Content namespace |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
-# Authoring TentativeRPG characters
+# Authoring Echoes of Everspring characters
 
-This guide covers the NPC dialogue feature in TentativeRPG. Use JSON to create an Easy NPC character with dialogue, optional voice clips, and an optional FTB Quests assignment. Create characters by editing JSON and restarting the game or server.
+This guide covers the NPC dialogue feature in Echoes of Everspring. Use JSON to create an Easy NPC character with dialogue, optional voice clips, and an optional FTB Quests assignment. Create characters by editing JSON and restarting the game or server.
 
 ## Create and test a character
 

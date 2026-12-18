@@ -6,7 +6,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-group = 'dev.tentativerpg'
+group = 'dev.echoesofeverspring'
 version = '0.1.0'
 
 repositories {
@@ -30,17 +30,17 @@ dependencies {
 neoForge {
     version = modLock.platform.neoforge
     runs {
-        gameTestServer { type = 'gameTestServer'; gameDirectory = file('run/gametest'); systemProperty 'neoforge.enabledGameTestNamespaces', 'tentativerpg' }
+        gameTestServer { type = 'gameTestServer'; gameDirectory = file('run/gametest'); systemProperty 'neoforge.enabledGameTestNamespaces', 'echoesofeverspring' }
         client {
             client()
             gameDirectory = file('run/client')
         }
         server { server(); gameDirectory = file('run/server'); programArgument '--nogui' }
     }
-    mods { tentativerpg { sourceSet sourceSets.main } }
+    mods { echoesofeverspring { sourceSet sourceSets.main } }
     // Unit tests run inside FML with this mod loaded: the effect catalog test resolves its particle sheets from the
     // registry. FML then needs every required mod, so installSkillMods_junit stages the skill stack for it below.
-    unitTest { enable(); testedMod = mods.tentativerpg }
+    unitTest { enable(); testedMod = mods.echoesofeverspring }
 }
 
 tasks.named('test') {
@@ -52,7 +52,7 @@ tasks.named('test') {
     // GUI theme and FancyMenu layout validation reads the project tree directly.
     systemProperty 'everspring_gui.projectDir', projectDir.absolutePath
     // ModLockTest checks the sources, neoforge.mods.toml and the resources against mods.lock.json.
-    systemProperty 'tentativerpg.projectDir', projectDir.absolutePath
+    systemProperty 'echoesofeverspring.projectDir', projectDir.absolutePath
     // It reads source text, so an import-only edit must rerun it even when the compiled classes are unchanged.
     inputs.file('mods.lock.json')
     inputs.files(fileTree('gradle') { include '*.gradle' }, 'build.gradle', 'settings.gradle')
@@ -102,7 +102,7 @@ def generateQuests = tasks.register('generateQuests') {
 }
 tasks.named('processResources') { from(generateQuests) }
 
-tasks.named('jar') { exclude 'dev/tentativerpg/npc/SmokeGameTests.class', 'dev/tentativerpg/skills/SkillTreeSmoke.class', 'data/tentativerpg/structure/smoke_empty.nbt' }
+tasks.named('jar') { exclude 'dev/echoesofeverspring/npc/SmokeGameTests.class', 'dev/echoesofeverspring/skills/SkillTreeSmoke.class', 'data/echoesofeverspring/structure/smoke_empty.nbt' }
 
 // Exercise the documented examples in the isolated GameTest instance.
 def installGameTestExamples = tasks.register('installGameTestExamples', Copy) {

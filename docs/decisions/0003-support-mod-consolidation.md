@@ -1,4 +1,4 @@
-# 0003. Fold the support mods into the TentativeRPG JAR
+# 0003. Fold the support mods into the Echoes of Everspring JAR
 
 **Status** Proposed. Implemented on `feature/merge-support-mods` at Spencer's request on 2026-11-14; not yet reviewed or accepted.
 
@@ -8,9 +8,9 @@ Six local projects were built beside this repository as sandboxes: RPGtestingNPC
 
 ## Decision
 
-1. **One mod, one Java root.** Void World, MinecraftFx and the GUI skin move under `dev.tentativerpg`. Their common wiring is called from `TentativeRpg`; each client entry point is another `@Mod(value = "tentativerpg", dist = CLIENT)` class, as `RpgClient` already was.
+1. **One mod, one Java root.** Void World, MinecraftFx and the GUI skin move under `dev.echoesofeverspring`. Their common wiring is called from `EchoesOfEverspring`; each client entry point is another `@Mod(value = "echoesofeverspring", dist = CLIENT)` class, as `RpgClient` already was.
 2. **Content namespaces stay as they were.** `voidworld`, `minecraftfx` and `everspring_gui` remain the namespaces of blocks, the dimension, tags, effect and sound IDs, textures and lang keys. This follows 0001 and 0002. Saved worlds hold `voidworld:void_floor`, `voidworld:the_void` and the `voidworld:return_point` attachment. All 306 effect files, `sounds.json` and the particle definitions name `minecraftfx:`. The FancyMenu layout and the theme folders name `everspring_gui:`.
-3. **Protocol IDs use `tentativerpg`.** The effect packet is `tentativerpg:play_effect` (registrar version `4`, unchanged) and the `/fx` suggestion provider is `tentativerpg:fx_effects`.
+3. **Protocol IDs use `echoesofeverspring`.** The effect packet is `echoesofeverspring:play_effect` (registrar version `4`, unchanged) and the `/fx` suggestion provider is `echoesofeverspring:fx_effects`.
 4. **The standalone mods are declared incompatible.** `neoforge.mods.toml` rejects `voidworld`, `minecraftfx`, `everspring_gui`, `tooltiprpg_tooltips`, `rpgtestingnpc` and `everspring_skills`, since each would register the same content twice.
 5. **The GUI skin replaces the rose-corner decoration.** `ContainerThemes` is removed. Its eight rose PNGs move to `art/textures/gui/rose-corners/` as source art; the skill atlases still contain scaled copies. The tooltip code was not ported from the GUI project because it is identical to the code already here.
 6. **Nothing calls the theme API yet.** `EverspringGuiApi.setTheme` is the only way to switch Spring/Abyss, and it is reserved for the story service once an Act flag exists. Until then every session shows Spring. The removed `ContainerThemes` switched ornaments in a `tooltiprpg:abyss` dimension, which this mod never defined.

@@ -1,6 +1,6 @@
 ---
 name: everspring-mod-integration
-description: "Add, bump or remove a third-party mod in the TentativeRPG / Echoes of Everspring project, or merge one of its standalone sandbox mods into the single JAR. Use whenever a task touches mods.lock.json, a dependency block in build.gradle or neoforge.mods.toml, a compat adapter, a new third-party import or mixin, a new resource namespace, or asks to fold another local mod project into this one."
+description: "Add, bump or remove a third-party mod in the Echoes of Everspring project, or merge one of its standalone sandbox mods into the single JAR. Use whenever a task touches mods.lock.json, a dependency block in build.gradle or neoforge.mods.toml, a compat adapter, a new third-party import or mixin, a new resource namespace, or asks to fold another local mod project into this one."
 ---
 
 # Everspring mod integration
@@ -19,8 +19,8 @@ The procedure is in `docs/development/MOD_INTEGRATION.md`. Read it before editin
 - Pin a mod in `mods.lock.json` only. Never write a mod coordinate in a Gradle file.
 - Take `modId`, `sha512`, the license string and the required dependencies from `gradlew modLockReport`. Do not write them from memory. Compare the hash with the host's published value.
 - Lock every mod the new one requires, including ones that arrive through a Maven POM.
-- Put new third-party imports in `dev.tentativerpg.compat.<modid>` and list that package in the entry's `allowedIn`.
-- Keep a merged sandbox's content namespace. Give its packets the `tentativerpg` namespace. Declare its old mod ID `incompatible`.
+- Put new third-party imports in `dev.echoesofeverspring.compat.<modid>` and list that package in the entry's `allowedIn`.
+- Keep a merged sandbox's content namespace. Give its packets the `echoesofeverspring` namespace. Declare its old mod ID `incompatible`.
 - Do not edit a sandbox project while merging from it.
 - Do not resolve an open question from decision 0004 as a side effect. Ask the owner or write a decision record.
 

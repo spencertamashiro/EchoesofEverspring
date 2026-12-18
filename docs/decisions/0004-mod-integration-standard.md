@@ -20,9 +20,9 @@ Decisions [0001](0001-prototype-platform.md), [0002](0002-rpg-series-skill-playt
 2. **The build reads the lock.** [`gradle/mod-lock.gradle`](../../gradle/mod-lock.gradle) adds each mod to its Gradle configurations. No build file names a mod coordinate. The same Maven hosts are used. The staged-file fallback under `run/skill-dependencies`, which applied to the eleven skill-stack mods, now applies to every Modrinth entry; no other mod has a staged file today, so what resolves is unchanged.
 3. **Hashes are enforced.** `verifyModLock` is part of `check`. It fails on a resolved NeoForge mod JAR that is missing from the lock, whichever host or POM brought it, and on one that does not match its SHA-512.
 4. **Values come from the artifact.** `modLockReport` prints each JAR's mod ID, license and required dependencies from its own `neoforge.mods.toml`. Lock entries are filled from that output and the host's API, not from memory.
-5. **Drift fails the build.** [`ModLockTest`](../../src/test/java/dev/tentativerpg/architecture/ModLockTest.java) compares the lock with `neoforge.mods.toml`, the build files, every import line and the resource tree.
+5. **Drift fails the build.** [`ModLockTest`](../../src/test/java/dev/echoesofeverspring/architecture/ModLockTest.java) compares the lock with `neoforge.mods.toml`, the build files, every import line and the resource tree.
 6. **One procedure.** [The mod integration standard](../development/MOD_INTEGRATION.md) has a checklist for adding a third-party mod and one for merging a sandbox mod. It is derived from what 0001 to 0003 did.
-7. **New integrations use adapters.** A new third-party import goes in `dev.tentativerpg.compat.<modid>`. Existing imports stay where they are and are listed below.
+7. **New integrations use adapters.** A new third-party import goes in `dev.echoesofeverspring.compat.<modid>`. Existing imports stay where they are and are listed below.
 
 ## Known deviations in the current tree
 
@@ -34,7 +34,7 @@ The lock records these as they are, so the checks pass today and catch any sprea
 | Lodestone is imported in `fx/` and `client/fx/`. | `MinecraftFx` registers `LodestoneWorldParticleType`; `client.fx` draws with it | The fx module is the Lodestone-facing layer. Accept as is, or split the particle registration out. |
 | Pufferfish's Skills is imported in `client/mixin/` and `skills/`. | `ConnectionRendererMixin`, `SkillTreeSmoke` | None needed while the mixin exists. It forces the exact pin `[0.16.8]`. |
 | Two common classes import client classes. | `fx.MinecraftFx`, `gui.api.EverspringGuiApi` | Both guard the call with a lambda or a dist check. The dedicated dev server booted with them on 2026-11-14. AGENTS.md §1 asks for zero such references. |
-| One mixin config, named for one module, holds every client mixin. | `everspring_skills.mixins.json` | Rename to `tentativerpg.mixins.json`. A rename is proven only by a client launch. |
+| One mixin config, named for one module, holds every client mixin. | `everspring_skills.mixins.json` | Rename to `echoesofeverspring.mixins.json`. A rename is proven only by a client launch. |
 | `skillMods` and `run/skill-dependencies` are names from the skill merge but now serve every staged mod. | `gradle/mod-lock.gradle` | Rename with the run-directory tasks. |
 | `registry/` and `commands/` hold only Void classes; `/fx` and `/rpgtestingnpc` register inside their own modules. | `VoidRegistry`, `VoidCommand` | Pick one pattern in a later decision. |
 

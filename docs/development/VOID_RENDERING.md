@@ -1,6 +1,6 @@
 # The Void: rendering contract
 
-Carried over from the standalone Void World project. Classes named here live in `dev.tentativerpg.client.voidworld` (sky, floor, atmosphere) and `dev.tentativerpg.world.voidworld` (dimension ids, floor block, travel). See [the support-mod guide](SUPPORT_MODS.md) for commands and IDs.
+Carried over from the standalone Void World project. Classes named here live in `dev.echoesofeverspring.client.voidworld` (sky, floor, atmosphere) and `dev.echoesofeverspring.world.voidworld` (dimension ids, floor block, travel). See [the support-mod guide](SUPPORT_MODS.md) for commands and IDs.
 
 This is for anyone building boss fights, effects or entities that will run in the Void. It says what the dimension
 draws, when it draws it, and what it promises to leave alone.

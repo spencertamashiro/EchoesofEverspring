@@ -1,6 +1,6 @@
 # Mod integration standard
 
-How to add, bump or remove a third-party mod, and how to merge one of our sandbox mods into the TentativeRPG JAR. It applies to people and AI agents alike. [AGENTS.md](../../AGENTS.md) §4 sets the rules; this page is the procedure that satisfies them. [Decision 0004](../decisions/0004-mod-integration-standard.md) records why, and lists where the current tree still deviates.
+How to add, bump or remove a third-party mod, and how to merge one of our sandbox mods into the Echoes of Everspring JAR. It applies to people and AI agents alike. [AGENTS.md](../../AGENTS.md) §4 sets the rules; this page is the procedure that satisfies them. [Decision 0004](../decisions/0004-mod-integration-standard.md) records why, and lists where the current tree still deviates.
 
 ## The three parts
 
@@ -8,7 +8,7 @@ How to add, bump or remove a third-party mod, and how to merge one of our sandbo
 | --- | --- |
 | [`mods.lock.json`](../../mods.lock.json) | The only place a third-party mod or a merged system is declared. |
 | [`gradle/mod-lock.gradle`](../../gradle/mod-lock.gradle) | Resolves every mod from the lock. Provides `verifyModLock` and `modLockReport`. |
-| [`ModLockTest`](../../src/test/java/dev/tentativerpg/architecture/ModLockTest.java) | Fails the build when code, `neoforge.mods.toml`, build files or resources drift from the lock. |
+| [`ModLockTest`](../../src/test/java/dev/echoesofeverspring/architecture/ModLockTest.java) | Fails the build when code, `neoforge.mods.toml`, build files or resources drift from the lock. |
 
 `gradlew build` runs both checks. A failure means two places disagree. Fix the disagreement; do not loosen the check.
 
@@ -23,7 +23,7 @@ gradlew build            # compile, unit tests including ModLockTest, verifyModL
 A snapshot from 2026-11-16. The lock is authoritative.
 
 ```
-tentativerpg (one JAR)
+echoesofeverspring (one JAR)
   npc        easy_npc
              ftbquests -> ftblibrary, ftbteams, architectury
   tooltips   tooltipoverhaul                              client only
@@ -43,7 +43,7 @@ Six systems began as standalone mods and now live in the one JAR as **modules**.
 | Module | Came from | Old mod ID, kept as namespace | Java packages |
 | --- | --- | --- | --- |
 | `npc` | RPGtestingNPC | `rpgtestingnpc` | `npc`, `client.npc` |
-| `tooltips` | tooltipRPGtesting, tooltips-only module | `tooltiprpg_tooltips` (assets use `tentativerpg`) | `tooltip`, `client.tooltip` |
+| `tooltips` | tooltipRPGtesting, tooltips-only module | `tooltiprpg_tooltips` (assets use `echoesofeverspring`) | `tooltip`, `client.tooltip` |
 | `skills` | EverspringSkillTree | `everspring_skills` | `skills`, two mixins in `client.mixin` |
 | `void` | MinecraftVoidWorld | `voidworld` | `world.voidworld`, `client.voidworld` |
 | `fx` | minecraftFx | `minecraftfx` | `fx`, `client.fx` |
@@ -61,7 +61,7 @@ Six systems began as standalone mods and now live in the one JAR as **modules**.
 | `file`, `url`, `sha512` | The published file, its official download and its hash. | Host API; `modLockReport` must print the same hash |
 | `license`, `jarLicense`, `licenseNote` | License on the host page; the string inside the JAR when it differs; terms for assets and packs. Start the note with `UNRESOLVED:` when the two disagree or a term is unknown. | Host page and `modLockReport` |
 | `gradle` | Gradle configurations that receive the mod. See the table below. | Our choice |
-| `declared` | Our `[[dependencies.tentativerpg]]` entry: `type`, `versionRange`, `ordering`, `side`. Only for mods our JAR itself needs. | Our choice |
+| `declared` | Our `[[dependencies.echoesofeverspring]]` entry: `type`, `versionRange`, `ordering`, `side`. Only for mods our JAR itself needs. | Our choice |
 | `requires`, `provides` | Mod IDs this JAR needs, and extra mod IDs it supplies. | `modLockReport` plus the host page's required list |
 | `javaPackages`, `allowedIn` | Import prefixes of the mod, and the only packages of ours that may import them. | Our choice |
 | `mixins` | Our mixin classes that patch this mod. | Our code |
@@ -87,7 +87,7 @@ A module entry holds `id`, `origin`, `standaloneModId`, `packages`, `commonEntry
 6. **Check the hash.** Compare `sha512` with the host's own value. For Modrinth that is `https://api.modrinth.com/v2/version/<versionId>`. Stop if they differ.
 7. **Close the graph.** Every mod ID in `requires` must be the `modId` or a `provides` of a locked mod. Repeat steps 4 to 6 for each missing one.
 8. **Declare it**, only if our JAR needs it at runtime. Add `declared` to the entry and the same block to `neoforge.mods.toml`. Use one exact version such as `[1.4.4]` when a mixin or a data overlay depends on the mod's internals.
-9. **Write the adapter.** New integrations import the mod only in `dev.tentativerpg.compat.<modid>` (or `dev.tentativerpg.client.compat.<modid>` for client code). List those packages in `allowedIn`. Stats, combat, story and skills code calls an interface that our feature owns. For an optional mod, keep every reference in a class that loads only after `ModList.get().isLoaded(...)` returns true; a mod-presence check in the same class as the import does not stop the JVM from loading it.
+9. **Write the adapter.** New integrations import the mod only in `dev.echoesofeverspring.compat.<modid>` (or `dev.echoesofeverspring.client.compat.<modid>` for client code). List those packages in `allowedIn`. Stats, combat, story and skills code calls an interface that our feature owns. For an optional mod, keep every reference in a class that loads only after `ModList.get().isLoaded(...)` returns true; a mod-presence check in the same class as the import does not stop the JVM from loading it.
 10. **Authority.** A third-party UI or callback never grants Gold, XP, flags or items. It asks our server service, which validates and applies the change once.
 11. **Verify, one group at a time.** Run `gradlew build`, `gradlew runGameTestServer`, `gradlew runServer` and `gradlew runClient`. A declared-optional mod also needs a run without it.
 12. **Record.** Add `docs/compat-tests/<modid>-<version>.md` from the [POC template](../MOD_COMPATIBILITY_RESEARCH.md#poc-test-template), dated rows in the [compatibility matrix](../COMPATIBILITY_MATRIX.md) for what you ran, and an [UPDATES.md](../../UPDATES.md) entry. Report not-run checks as not run.
@@ -102,11 +102,11 @@ Use this for our own standalone mods. Third-party code is never merged, shaded o
 
 1. **Decide first.** Write a decision record that lists what moves, what stays behind and which IDs are kept. Diff the sandbox against this repository; an earlier merge may already hold newer code.
 2. **Copy, never move.** Treat the sandbox project as read-only.
-3. **One mod, one Java root.** Common code goes to `dev.tentativerpg.<module>` and client code to `dev.tentativerpg.client.<module>`. There is no second mod ID.
-   - Common entry: a static `register(IEventBus)` called from `TentativeRpg`.
-   - Client entry: a class annotated `@Mod(value = TentativeRpg.ID, dist = Dist.CLIENT)`.
+3. **One mod, one Java root.** Common code goes to `dev.echoesofeverspring.<module>` and client code to `dev.echoesofeverspring.client.<module>`. There is no second mod ID.
+   - Common entry: a static `register(IEventBus)` called from `EchoesOfEverspring`.
+   - Client entry: a class annotated `@Mod(value = EchoesOfEverspring.ID, dist = Dist.CLIENT)`.
 4. **Keep content IDs.** Blocks, dimensions, attachments, effect and sound IDs, lang keys, tags and config paths keep the sandbox's namespace, because saved worlds and authored content hold them. Record them in `keptIds`.
-5. **Rename protocol IDs.** Packets and other client-server handshakes use the `tentativerpg` namespace. Record them in `protocol`. Both ends then need the same JAR.
+5. **Rename protocol IDs.** Packets and other client-server handshakes use the `echoesofeverspring` namespace. Record them in `protocol`. Both ends then need the same JAR.
 6. **Resources.** Copy the namespaces under `assets/` and `data/`. Copy license and attribution notices into `META-INF/`. Mixins join the existing mixin config.
 7. **Lock.** Add the module entry, a `namespaces` entry for each resource namespace, and a `clientBridges` entry for each common class that must reach client code. Bring third-party dependencies in through Procedure A.
 8. **Reject the standalone mod.** Add an `incompatible` block for the old mod ID to `neoforge.mods.toml`.
@@ -125,7 +125,7 @@ Use this for our own standalone mods. Third-party code is never merged, shaded o
 | `buildFilesHoldNoModCoordinates` | No Gradle file pins a mod. |
 | `thirdPartyImportsStayInsideTheirPackages` | A third-party import belongs to a locked mod and sits in one of its `allowedIn` packages. |
 | `clientCodeStaysBehindItsBoundary` | No vanilla or NeoForge client class is imported outside `client`. Only a declared bridge imports our client code. |
-| `everyPackageAndNamespaceHasAnOwner` | Every Java package and resource namespace belongs to a module, a shared package or `core`. Each common entry is called from `TentativeRpg`. |
+| `everyPackageAndNamespaceHasAnOwner` | Every Java package and resource namespace belongs to a module, a shared package or `core`. Each common entry is called from `EchoesOfEverspring`. |
 | `thirdPartyMixinsArePinnedExactly` | A mixin into a third-party mod is listed on that mod, and the mod is pinned to one exact version. |
 
 The checks read import lines and metadata. They do not see a fully qualified class name used without an import, reflection, license terms, or anything that only shows at runtime. Steps 2, 10 and 11 remain a person's or agent's responsibility.

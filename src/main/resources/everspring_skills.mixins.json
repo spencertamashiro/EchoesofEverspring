@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.tentativerpg.client.mixin",
+  "package": "dev.echoesofeverspring.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": ["ConnectionRendererMixin", "GuiGraphicsSkinMixin", "TextureTickSetMixin"],
   "injectors": { "defaultRequire": 1 }

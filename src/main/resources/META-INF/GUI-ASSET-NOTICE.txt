@@ -25,7 +25,7 @@ require Minecraft.
 Earlier rose and thorn corner ornaments
 ---------------------------------------
 The rose_*.png corner ornaments that this JAR used to ship under
-assets/tentativerpg/textures/gui/themes/ are original artwork generated from the hand-authored
+assets/echoesofeverspring/textures/gui/themes/ are original artwork generated from the hand-authored
 pixel masks in the tooltip project's generate-container-themes.py (project MIT license). They are no
 longer shipped as separate files. Their sources are kept in the repository under
 art/textures/gui/rose-corners/, and scaled copies remain in the skill atlases; see
@@ -33,5 +33,5 @@ EVERSPRING-ART-NOTICE.txt.
 
 Tooltip animation atlases
 -------------------------
-assets/tentativerpg/textures/fx/ contains PixelFX renders (MIT). See META-INF/PIXELFX-NOTICE.md and
+assets/echoesofeverspring/textures/fx/ contains PixelFX renders (MIT). See META-INF/PIXELFX-NOTICE.md and
 PIXELFX-LICENSE.txt.
